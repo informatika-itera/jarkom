@@ -841,6 +841,82 @@
             background: #7c2d12;
             color: #fed7aa;
         }
+
+        /* Interactive Abbreviation Tooltip */
+        .glos-term {
+            text-decoration: none;
+            cursor: help;
+            border-radius: 3px;
+            transition: background-color 0.14s ease;
+        }
+        .glos-term:hover,
+        .glos-term:focus-visible,
+        .glos-term.is-pinned {
+            background-color: rgba(37, 99, 235, 0.14);
+            outline: none;
+        }
+        [data-theme="dark"] .glos-term:hover,
+        [data-theme="dark"] .glos-term:focus-visible,
+        [data-theme="dark"] .glos-term.is-pinned {
+            background-color: rgba(96, 165, 250, 0.22);
+        }
+        #glos-tooltip {
+            position: fixed;
+            z-index: 99999;
+            max-width: 330px;
+            padding: 10px 13px;
+            border-radius: 9px;
+            background: #0f172a;
+            color: #f8fafc;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            font-size: 13.5px;
+            line-height: 1.45;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.32);
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            pointer-events: none;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(4px);
+            transition: opacity 0.14s ease, transform 0.14s ease, visibility 0.14s ease;
+            text-align: left;
+        }
+        #glos-tooltip.is-visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        [data-theme="dark"] #glos-tooltip {
+            background: #1e293b;
+            border-color: rgba(96, 165, 250, 0.55);
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+        }
+        #glos-tooltip .glos-tip-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 6px;
+            margin-bottom: 4px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+        }
+        #glos-tooltip .glos-tip-key {
+            font-weight: 700;
+            color: #93c5fd;
+            font-size: 13.5px;
+        }
+        #glos-tooltip .glos-tip-full {
+            font-size: 12px;
+            color: #cbd5e1;
+            font-weight: 500;
+        }
+        #glos-tooltip .glos-tip-desc {
+            font-size: 13px;
+            color: #f1f5f9;
+        }
+        @media print {
+            #glos-tooltip { display: none !important; }
+            .glos-term { text-decoration: none !important; background: none !important; }
+        }
     </style>
 </head>
 
@@ -860,7 +936,7 @@
                     <h3 class="subtitle">Pertemuan 14</h3>
                 </div>
                 <!-- <p>Karakteristik Link Nirkabel, IEEE 802.11 (Wi-Fi), Seluler 4G/5G, Mobile IP, &amp; Konfigurasi Access Point</p> -->
-                <p class="text-small">Referensi Utama: Kurose &amp; Ross — <em>Computer Networking: A Top-Down Approach
+                <p class="text-small">Referensi Utama: Kurose &amp; Ross, <em>Computer Networking: A Top-Down Approach
                         (8th Ed., Ch. 7)</em></p>
                 <p class="text-small"><em>Dosen Pengampu:</em></p>
                 <div
@@ -870,9 +946,7 @@
                     <div><i class="bi bi-person-fill"></i> Hartanto Tantriawan, S.Kom., M.Kom.</div>
                     <div><i class="bi bi-person-fill"></i> Ilham Firman Ashari, S.Kom., M.T.</div>
                 </div>
-                <aside class="notes">Selamat datang di Pertemuan 14: Wireless &amp; Mobile Networks. Hari ini kita
-                    membedah jaringan nirkabel (Wi-Fi &amp; seluler 4G/5G), manajemen mobilitas (Mobile IP), hingga
-                    desain radio &amp; konfigurasi Access Point.</aside>
+                <aside class="notes">Pertemuan 14 membahas jaringan nirkabel (Wi-Fi dan seluler 4G/5G), manajemen mobilitas (Mobile IP), dan cara mengatur Access Point di lapangan.</aside>
             </section>
 
             <!-- SLIDE 2: OUTLINE MATERI -->
@@ -881,20 +955,20 @@
                 <div class="layout-2col">
                     <div class="card card-compact text-left">
                         <p style="font-weight:700; color:#1565c0; margin:0 0 4px 0;">
-                            <i class="bi bi-broadcast"></i> 1. Fondasi &amp; Tantangan Fisik Radio
+                            <i class="bi bi-broadcast"></i> 1. Dasar &amp; Tantangan Sinyal Radio
                         </p>
                         <ul style="margin-bottom:10px;">
-                            <li>Komponen Nirkabel, Mode <em>Infrastructure</em> vs <em>Ad-Hoc</em>, &amp; Taksonomi</li>
-                            <li>Redaman <em>Path Loss</em>, <em>Multipath</em>, Trade-off SNR/BER, &amp; Skala
+                            <li>Komponen nirkabel, mode <em>Infrastructure</em> vs <em>Ad-Hoc</em>, &amp; pengelompokannya</li>
+                            <li>Pelemahan sinyal (<em>Path Loss</em>), pantulan (<em>Multipath</em>), SNR/BER, &amp; skala
                                 <strong>RSSI (dBm)</strong>
                             </li>
                         </ul>
 
                         <p style="font-weight:700; color:#e65100; margin:0 0 4px 0;">
-                            <i class="bi bi-wifi"></i> 2. LAN Nirkabel: IEEE 802.11 (Wi-Fi) &amp; PAN
+                            <i class="bi bi-wifi"></i> 2. Wi-Fi (IEEE 802.11) &amp; Bluetooth
                         </p>
                         <ul style="margin-bottom:10px;">
-                            <li>Evolusi 802.11b–ax, BSS/ESS, Scanning, &amp; <em>Hidden Terminal</em> (CSMA/CA)</li>
+                            <li>Generasi Wi-Fi (802.11b–be), BSS/ESS, Scanning, &amp; <em>Hidden Terminal</em> (CSMA/CA)</li>
                             <li>RTS/CTS, Frame 4-Alamat, <strong>802.11 Rate Anomaly</strong>, &amp; Bluetooth / BLE
                             </li>
                         </ul>
@@ -903,8 +977,8 @@
                             <i class="bi bi-reception-4"></i> 3. Jaringan Seluler 4G LTE &amp; 5G NR
                         </p>
                         <ul style="margin-bottom:0;">
-                            <li>Arsitektur RAN (UE, eNode-B) &amp; Core EPC All-IP (MME, HSS, S-GW, P-GW)</li>
-                            <li>OFDM Multiplexing &amp; Evolusi 5G (mmWave, eMBB, URLLC, mMTC)</li>
+                            <li>Komponen 4G LTE: Menara (eNode-B) &amp; Core EPC (MME, HSS, S-GW, P-GW)</li>
+                            <li>Pembagian kanal OFDM &amp; teknologi 5G (mmWave, eMBB, URLLC, mMTC)</li>
                         </ul>
                     </div>
                     <div class="card card-compact text-left">
@@ -912,130 +986,106 @@
                             <i class="bi bi-signpost-split-fill"></i> 4. Manajemen Mobilitas &amp; Mobile IP
                         </p>
                         <ul style="margin-bottom:10px;">
-                            <li>Tantangan Roaming Layer-3 (Home vs Visited Network, CoA)</li>
-                            <li><em>Indirect</em> vs <em>Direct Routing</em>, Mobile IP RFC 5944, &amp; GTP Tunneling 4G
+                            <li>Kendala pindah jaringan di Layer-3 (Home vs Visited Network, CoA)</li>
+                            <li><em>Indirect</em> vs <em>Direct Routing</em>, Mobile IP RFC 5944, &amp; GTP Tunnel 4G
                             </li>
                         </ul>
 
                         <p style="font-weight:700; color:#c2185b; margin:0 0 4px 0;">
-                            <i class="bi bi-router-fill"></i> 5. Desain Radio, Konfigurasi AP &amp; Simulasi
+                            <i class="bi bi-router-fill"></i> 5. Desain Radio, Setting AP &amp; Simulasi
                         </p>
                         <ul style="margin-bottom:10px;">
-                            <li>Desain Multi-AP (CCI vs ACI, 5 GHz, Overlap) &amp; Panduan Setup AP Lab</li>
-                            <li>2 Simulasi Auto-Step (CSMA/CA &amp; Mobile IP), Rangkuman &amp; Tugas Lab</li>
+                            <li>Pengaturan multi-AP (CCI vs ACI, 5 GHz, Overlap) &amp; panduan setting AP Lab</li>
+                            <li>2 Simulasi Interaktif (CSMA/CA &amp; Mobile IP), Rangkuman, &amp; Tugas Lab</li>
                         </ul>
 
                         <div class="info-box" style="margin-top:6px;">
-                            <strong>Capaian Pembelajaran:</strong> Mahasiswa mampu menjelaskan karakteristik &amp;
-                            tantangan fisik jaringan nirkabel, mekanisme Wi-Fi/Seluler/Mobile IP, serta merancang dan
-                            mengonfigurasi perangkat Wireless Access Point.
+                            <strong>Target Belajar:</strong> Setelah sesi ini, mahasiswa memahami sifat sinyal radio, cara kerja Wi-Fi/4G/5G/Mobile IP, serta mampu merancang dan menyetting Wireless Access Point.
                         </div>
                     </div>
                 </div>
-                <aside class="notes">Peta alur Pertemuan 14 telah dirampingkan agar bebas pengulangan materi Pertemuan
-                    1, 3, 4, dan 13, serta diperkaya materi praktis lapangan: membaca skala RSSI dBm, 802.11 Rate
-                    Anomaly, perencanaan multi-AP, hingga panduan setup AP lab.</aside>
+                <aside class="notes">Jelaskan urutan bahasan hari ini: dasar sinyal radio dan cara baca dBm, Wi-Fi dan seluler, Mobile IP, lalu ditutup panduan praktik Access Point untuk tugas lab.</aside>
             </section>
 
             <!-- ━━━━━━━━━━━━━━ BAGIAN 1 ━━━━━━━━━━━━━━ -->
             <section class="section-slide" data-topic="Bagian 1: Fondasi &amp; Tantangan Fisik Radio">
                 <div class="section-part-label">Bagian 1</div>
-                <h2>1. Fondasi &amp; Tantangan Fisik Radio</h2>
-                <p class="text-small" style="color: #64748b; margin-top: 10px;">Elemen Infrastruktur, Mode
-                    Infrastructure vs Ad-Hoc, Path Loss, SNR/BER, &amp; Skala RSSI (dBm)</p>
-                <aside class="notes">Bagian pertama memusatkan fokus pada keunikan lapisan fisik medium udara (radio)
-                    serta bagaimana mengukur kualitas sinyal secara praktis dalam satuan dBm.</aside>
+                <h2>1. Dasar &amp; Tantangan Sinyal Radio</h2>
+                <p class="text-small" style="color: #64748b; margin-top: 10px;">Komponen Nirkabel, Infrastructure vs Ad-Hoc, Path Loss, SNR/BER, &amp; Skala RSSI (dBm)</p>
+                <aside class="notes">Bagian 1 membahas mengapa transmisi data lewat udara punya tantangan berbeda dari kabel, serta cara membaca kekuatan sinyal dalam dBm.</aside>
             </section>
 
             <!-- SLIDE 4 (Merged Elements + Infrastructure vs Ad-Hoc Mode) -->
             <section data-topic="Elemen, Mode Operasi &amp; Taksonomi">
-                <h4>Elemen, Mode Operasi &amp; Taksonomi Nirkabel</h4>
+                <h4>Komponen &amp; Mode Jaringan Nirkabel</h4>
                 <div class="layout-text-img">
                     <div class="card card-compact text-left">
-                        <p style="font-weight:700; color:#1565c0; margin:0 0 4px 0;">3 Komponen Dasar Jaringan Nirkabel:
+                        <p style="font-weight:700; color:#1565c0; margin:0 0 4px 0;">3 Komponen Utama Nirkabel:
                         </p>
                         <ul style="margin-bottom:6px;">
-                            <li><strong>Wireless Hosts:</strong> Perangkat akhir (HP, laptop, IoT). Bisa bergerak maupun
-                                diam (<em>Wireless &ne; selalu mobile!</em>).</li>
-                            <li><strong>Base Station &amp; Wireless Link:</strong> Penjembatan kabel–radio (Wi-Fi AP /
-                                eNode-B 4G) beserta medium udara berbatas jarak.</li>
+                            <li><strong>Wireless Hosts:</strong> Perangkat pengguna (HP, laptop, IoT). Perangkat nirkabel tidak harus selalu bergerak (<em>Wireless &ne; selalu mobile</em>).</li>
+                            <li><strong>Base Station &amp; Wireless Link:</strong> Penghubung antara jaringan kabel dan radio (Wi-Fi AP atau menara 4G/5G) dengan jarak pancar terbatas.</li>
                         </ul>
-                        <p style="font-weight:700; color:#e65100; margin:4px 0;">2 Mode Operasi Utama:</p>
+                        <p style="font-weight:700; color:#e65100; margin:4px 0;">2 Mode Kerja Utama:</p>
                         <ul style="margin-bottom:6px;">
-                            <li><strong>Infrastructure Mode:</strong> Semua paket lewat Base Station + mendukung
-                                <em>Handoff</em> antar-sel (contoh: Wi-Fi kampus <code>eduroam</code>, 4G/5G).
+                            <li><strong>Infrastructure Mode:</strong> Semua paket melewati Base Station dan mendukung perpindahan antar-AP/menara (<em>Handoff</em>). Contoh: Wi-Fi kampus <code>eduroam</code>, 4G/5G.
                             </li>
-                            <li><strong>Ad-Hoc &amp; Mesh Mode:</strong> Komunikasi langsung <em>multi-hop</em> tanpa
-                                AP/router pusat (contoh: AirDrop, Wi-Fi Direct, <strong>MANET/VANET</strong>).</li>
+                            <li><strong>Ad-Hoc &amp; Mesh Mode:</strong> Perangkat terhubung langsung satu sama lain (<em>multi-hop</em>) tanpa AP pusat. Contoh: AirDrop, Wi-Fi Direct, <strong>MANET/VANET</strong>.</li>
                         </ul>
                     </div>
                     <div>
                         <img src="images/week14/wireless_elements_taxonomy.svg" class="slide-img"
                             alt="Elemen Infrastruktur dan Taksonomi 4 Kuadran Jaringan Nirkabel">
-                        <p class="img-caption">Komponen Infrastruktur &amp; Taksonomi 4 Kuadran: Single/Multi-hop vs
-                            Infrastructure/Ad-Hoc</p>
+                        <p class="img-caption">Komponen Jaringan Nirkabel &amp; 4 Kelompok: Single/Multi-hop vs Infrastructure/Ad-Hoc</p>
                     </div>
                 </div>
-                <aside class="notes">Menggabungkan taksonomi komponen dengan dua mode operasi utama (Infrastructure vs
-                    Ad-Hoc) membuat mahasiswa langsung memahami posisi masing-masing teknologi pada diagram 4 kuadran
-                    Kurose &amp; Ross.</aside>
+                <aside class="notes">Bedakan istilah wireless dan mobile dengan contoh: Smart TV tersambung ke Wi-Fi (wireless) tetapi tetap diam di ruang tamu (tidak mobile). Lalu bandingkan mode Infrastructure dengan Ad-Hoc.</aside>
             </section>
 
             <!-- SLIDE 5 -->
             <section data-topic="Tantangan Fisik Medium Radio">
-                <h4>Tantangan Fisik Medium Radio (vs Kabel)</h4>
+                <h4>Tantangan Sinyal Radio (Dibanding Kabel)</h4>
                 <div class="layout-text-img">
                     <div class="card card-compact text-left">
-                        <p>Melampaui konsep umum gangguan sinyal kabel (Pertemuan 3), propagasi gelombang radio
-                            menghadapi tantangan spesifik:</p>
+                        <p>Pengiriman data lewat udara menghadapi 3 gangguan utama yang jarang muncul di kabel:</p>
                         <ol>
-                            <li><strong>Free-Space Path Loss:</strong> Energi sinyal menyebar ke ruang 3D dan melemah
-                                kuadratik seiring kenaikan frekuensi $f$ &amp; jarak $d$:
+                            <li><strong>Free-Space Path Loss (Redaman Jarak):</strong> Sinyal menyebar ke segala arah dan melemah cepat saat frekuensi $f$ atau jarak $d$ bertambah:
                                 <div style="text-align:center; margin:4px 0; font-weight:700; color:#1565c0;">
                                     $$\text{Path Loss} \propto (f \cdot d)^2$$</div>
                             </li>
-                            <li><strong>Multipath Propagation:</strong> Gelombang memantul di dinding, logam, dan
-                                kendaraan sehingga versi langsung (<em>LOS</em>) &amp; pantulan tiba dengan fasa berbeda
-                                (saling melemahkan/mengaburkan simbol).</li>
-                            <li><strong>Shared Medium Interference:</strong> Pita bebas lisensi (2.4 GHz) digunakan
-                                bersamaan oleh Wi-Fi, Bluetooth, microwave, dan AP tetangga.</li>
+                            <li><strong>Multipath Propagation (Pantulan):</strong> Sinyal memantul di tembok atau logam sehingga versi langsung dan pantulan tiba pada waktu berbeda lalu saling mengganggu.</li>
+                            <li><strong>Interferensi Frekuensi Bersama:</strong> Pita bebas izin 2.4 GHz dipakai bersamaan oleh Wi-Fi tetangga, Bluetooth, dan microwave.</li>
                         </ol>
                     </div>
                     <div>
                         <img src="images/week14/radio_propagation_snr_ber.svg" class="slide-img"
                             alt="Propagasi Sinyal Radio dan Kurva SNR vs BER">
-                        <p class="img-caption">Tiga Fenomena Pelemahan Radio &amp; Kurva Hubungan SNR vs BER</p>
+                        <p class="img-caption">3 Gangguan Sinyal Udara &amp; Grafik Hubungan SNR terhadap Error Bit (BER)</p>
                     </div>
                 </div>
-                <aside class="notes">Soroti konsekuensi rumus (f * d)^2: inilah penjelasan fisika mengapa Wi-Fi 5 GHz
-                    cepat melemah menembus tembok beton dibanding 2.4 GHz karena nilai frekuensi f-nya lebih dari dua
-                    kali lipat.</aside>
+                <aside class="notes">Arahkan perhatian ke rumus (f * d)^2: karena frekuensi f di 5 GHz lebih dari dua kali lipat 2.4 GHz, sinyal 5 GHz jauh lebih cepat melemah saat menembus tembok beton.</aside>
             </section>
 
             <!-- SLIDE 6 -->
             <!-- SLIDE 06 (1/2) -->
             <section data-auto-animate data-auto-animate-id="pair06"
                 data-topic="Metrik SNR, BER &amp; Daya Pancar (1/2)">
-                <h3>Trade-off SNR, BER &amp; Daya Pancar (1/2)</h3>
+                <h3>Hubungan SNR, BER &amp; Daya Pancar (1/2)</h3>
                 <div class="layout-text-img">
                     <div class="card card-compact text-left" data-id="left-06-1">
                         <p style="font-weight:700; color:#1565c0; margin:0 0 6px 0;"><i class="bi bi-graph-up"></i>
-                            Metrik Kualitas Sinyal Radio</p>
+                            2 Ukuran Kualitas Sinyal Radio</p>
                         <ul>
-                            <li><strong>SNR (Signal-to-Noise Ratio):</strong> Perbandingan daya sinyal informasi yang
-                                diterima terhadap kebisingan latar (<em>noise</em>) dalam satuan dB.</li>
-                            <li><strong>BER (Bit Error Rate):</strong> Probabilitas terjadinya kerusakan/pembalikan bit
-                                akibat noise (misal $10^{-6}$ vs $10^{-2}$).</li>
+                            <li><strong>SNR (<em>Signal-to-Noise Ratio</em>):</strong> Perbandingan kekuatan sinyal asli terhadap gangguan latar (<em>noise</em>) dalam satuan dB. Nilai lebih tinggi berarti sinyal lebih bersih.</li>
+                            <li><strong>BER (<em>Bit Error Rate</em>):</strong> Peluang bit data rusak saat diterima akibat noise (misal $10^{-6}$ sangat baik vs $10^{-2}$ sering error).</li>
                         </ul>
                         <div class="info-box-warn" style="margin-top:8px;">
-                            <strong>Trade-off Daya Pancar:</strong> Menaikkan TX Power &rarr; SNR naik &rarr; BER turun.
-                            Namun konsekuensinya <strong>baterai cepat habis</strong> dan memicu
-                            <strong>interferensi</strong> ke Access Point tetangga!
+                            <strong>Efek Menaikkan Daya Pancar (TX Power):</strong> SNR memang naik dan error (BER) turun, tetapi <strong>baterai lebih cepat habis</strong> dan sinyalnya <strong>mengganggu AP di sebelah</strong>.
                         </div>
                     </div>
                     <div class="img-col rpanel-stage" data-id="rpanel-06">
                         <div class="rpanel-badge rpanel-badge-blue" data-id="rbadge-06">
-                            <span class="rpanel-dot"></span> Fokus 1/2: Metrik SNR &amp; Interferensi
+                            <span class="rpanel-dot"></span> Fokus 1/2: Ukuran SNR &amp; Interferensi
                         </div>
                         <div class="rpanel-frame" data-id="rframe-06">
                             <img src="images/week14/modulation_adaptation_rooms.jpg" class="slide-img rpanel-img-enter"
@@ -1044,39 +1094,36 @@
                             <div class="rpanel-spotlight sp-blue" data-id="rspot-06"
                                 style="left: 4%; top: 24%; width: 39%; height: 59%;"></div>
                         </div>
-                        <p class="img-caption" data-id="rcap-06">Kualitas sinyal (SNR &amp; Noise) diukur relatif
-                            terhadap kebisingan latar &amp; daya pancar AP.</p>
+                        <p class="img-caption" data-id="rcap-06">Kualitas sinyal (SNR) diukur dari kekuatan sinyal asli dibandingkan bising latar di ruangan.</p>
                     </div>
                 </div>
-                <aside class="notes">Bagian 1/2: Tekankan hubungan SNR dan BER serta trade-off menaikkan TX Power
-                    terhadap baterai dan interferensi AP tetangga.</aside>
+                <aside class="notes">Tekankan hubungan sebab-akibat: menaikkan TX Power memperbaiki SNR di satu titik, tetapi menguras baterai dan menimbulkan interferensi ke ruangan atau AP sebelah.</aside>
             </section>
 
             <!-- SLIDE 06 (2/2) -->
             <section data-auto-animate data-auto-animate-id="pair06" data-topic="Adaptasi Modulasi Dinamis (2/2)">
-                <h4>Adaptasi Modulasi Dinamis Wi-Fi/4G (2/2)</h4>
+                <h4>Penyesuaian Kecepatan Otomatis Wi-Fi/4G (2/2)</h4>
                 <div class="layout-text-img">
                     <div class="card card-compact text-left" data-id="left-06-2">
                         <p style="font-weight:700; color:#1b5e20; margin:0 0 6px 0;"><i class="bi bi-sliders"></i>
-                            Dynamic Rate &amp; Modulation Adaptation</p>
-                        <p>Saat klien menjauh dari AP dan SNR turun, Wi-Fi/4G otomatis menurunkan kompleksitas modulasi
-                            demi menjaga BER tetap aman:</p>
+                            Adaptasi Modulasi Dinamis (<em>Rate Adaptation</em>)</p>
+                        <p>Saat perangkat menjauh dari AP dan SNR turun, Wi-Fi/4G otomatis menurunkan jenis modulasi agar tingkat error (BER) tetap rendah:</p>
                         <div class="info-box-red" style="margin-top:4px;">
-                            <strong>Dekat AP (SNR &ge; 30 dB) &rarr; QAM-256 / 1024 (High Rate)</strong><br>
-                            Padat bit per simbol, kecepatan sangat tinggi, namun rentan error jika ada noise.
+                            <strong>Dekat AP (SNR &ge; 30 dB) &rarr; QAM-256 / 1024 (Kecepatan Tinggi)</strong><br>
+                            Banyak bit dikirim per simbol; sangat cepat, tetapi mudah error bila ada gangguan.
                         </div>
                         <div class="info-box" style="margin-top:6px;">
-                            <strong>Jarak Sedang (SNR ~20 dB) &rarr; QAM-16 (Medium Rate)</strong><br>
-                            Keseimbangan optimal antara kecepatan transfer dan ketahanan sinyal.
+                            <strong>Jarak Sedang (SNR ~20 dB) &rarr; QAM-16 (Sedang)</strong><br>
+                            Seimbang antara kecepatan transfer dan ketahanan terhadap noise.
                         </div>
                         <div class="info-box-green" style="margin-top:6px;">
                             <strong>Jauh / Terhalang Tembok (SNR ~10 dB) &rarr; BPSK (1–6 Mbps)</strong><br>
-                            Modulasi paling tangguh agar koneksi tidak putus walau throughput lambat.
+                            Paling tahan gangguan agar koneksi tidak putus walau kecepatan turun.
                         </div>
                     </div>
                     <div class="img-col rpanel-stage" data-id="rpanel-06">
                         <div class="rpanel-badge rpanel-badge-green" data-id="rbadge-06">
-                            <span class="rpanel-dot"></span> Fokus 2/2: Laju Modulasi per Ruangan
+                            <span class="rpanel-dot"></span> Fokus 2/2: Kecepatan Berubah Tiap Ruangan
                         </div>
                         <div class="rpanel-frame" data-id="rframe-06">
                             <img src="images/week14/modulation_adaptation_rooms.jpg" class="slide-img" data-id="rimg-06"
@@ -1084,65 +1131,54 @@
                             <div class="rpanel-spotlight sp-green" data-id="rspot-06"
                                 style="left: 19%; top: 22%; width: 76%; height: 61%;"></div>
                         </div>
-                        <p class="img-caption" data-id="rcap-06">Saat klien berpindah menembus sekat beton, modulasi
-                            otomatis diturunkan demi menjaga BER aman.</p>
+                        <p class="img-caption" data-id="rcap-06">Makin banyak tembok penghalang, Wi-Fi menurunkan modulasi agar koneksi tetap stabil.</p>
                     </div>
                 </div>
-                <aside class="notes">Bagian 2/2: Itulah sebabnya indikator link rate Wi-Fi turun dari ratusan Mbps ke
-                    belasan Mbps saat pindah ke kamar bersekat beton.</aside>
+                <aside class="notes">Kaitkan dengan pengalaman sehari-hari: saat duduk dekat AP kecepatan mencapai ratusan Mbps, namun begitu pindah ke ruangan bersekat beton, link rate turun karena perangkat beralih ke modulasi yang lebih tahan noise.</aside>
             </section>
 
             <!-- SLIDE 7 (NEW: RSSI dBm, Noise Floor & Link Budget) -->
             <section data-topic="Skala Sinyal Wi-Fi: RSSI (dBm) &amp; SNR">
-                <h4>Skala Sinyal Wi-Fi: RSSI (dBm) &amp; Noise Floor</h4>
+                <h4>Cara Membaca Sinyal Wi-Fi: RSSI (dBm) &amp; Noise Floor</h4>
                 <div class="layout-text-img">
                     <div class="card card-compact text-left">
-                        <p style="font-weight:700; color:#1565c0; margin:0 0 4px 0;">Membaca Angka Audit Wi-Fi (Tugas
-                            Praktikum 1):</p>
+                        <p style="font-weight:700; color:#1565c0; margin:0 0 4px 0;">Bekal Audit Wi-Fi (Tugas Praktikum 1):</p>
                         <ul>
-                            <li><strong>RSSI (<em>Received Signal Strength Indicator</em>):</strong> Diukur dalam
-                                logaritmik negatif <strong>dBm</strong> (daya relatif thd 1 mW).</li>
-                            <li><strong>Patokan Praktis:</strong>
-                                <code>-30..-50 dBm</code> (optimal), <code>-67 dBm</code> (aman Zoom/VoIP),
-                                <code>&le;-80 dBm</code> (putus), <code>~-95 dBm</code> (<em>Noise Floor</em>).
+                            <li><strong>RSSI:</strong> Angka kekuatan sinyal terima dalam satuan negatif <strong>dBm</strong>. Makin dekat ke 0, sinyal makin kuat.</li>
+                            <li><strong>Patokan Lapangan:</strong>
+                                <code>-30..-50 dBm</code> (sangat baik), <code>-67 dBm</code> (batas aman Zoom/VoIP),
+                                <code>&le;-80 dBm</code> (lemah/mudah putus), <code>~-95 dBm</code> (<em>Noise Floor</em> / bising dasar).
                             </li>
-                            <li><strong>Rumus SNR Cepat Admin Jaringan:</strong>
+                            <li><strong>Rumus Hitung SNR:</strong>
                                 <div class="formula-box">
                                     $$\text{SNR (dB)} = \text{RSSI (dBm)} - \text{Noise Floor (dBm)}$$
                                 </div>
                             </li>
                         </ul>
                         <div class="info-box-warn" style="margin-top:4px;">
-                            <strong>Catatan Penting:</strong> Sinyal terlihat <code>-62 dBm</code> bisa tetap macet jika
-                            <em>Noise Floor</em> tinggi (misal <code>-74 dBm</code> &rarr; SNR hanya 12 dB)!
+                            <strong>Perhatikan Noise:</strong> Sinyal <code>-62 dBm</code> bisa tetap macet jika <em>Noise Floor</em> tinggi (misal <code>-74 dBm</code> &rarr; SNR hanya 12 dB).
                         </div>
                     </div>
                     <div>
-                        <img src="images/week14/rssi_signal_levels_dbm.svg" class="slide-img"
-                            alt="Skala RSSI dBm dan Perhitungan SNR Wi-Fi">
-                        <p class="img-caption">Tangga Kualitas RSSI (dBm) dan Cara Menghitung SNR dari Pengukuran
-                            Lapangan</p>
+                        <img src="images/week14/rssi_noise_floor_snr.jpg" class="slide-img"
+                            alt="Skala RSSI dBm, Noise Floor, dan Perhitungan SNR Wi-Fi">
+                        <p class="img-caption">Tangga Kualitas Sinyal RSSI (dBm), Noise Floor &amp; Perbandingan SNR Lancar vs Macet</p>
                     </div>
                 </div>
-                <aside class="notes">Slide baru ini menjembatani teori SNR dengan pengukuran nyata pada Tugas Praktikum
-                    1 (WiFi Analyzer / netsh wlan). Ajarkan cara membaca angka negatif dBm (-50 dBm 100 kali lebih kuat
-                    daripada -70 dBm karena tiap 10 dB = 10 kali daya).</aside>
+                <aside class="notes">Tekankan cara membaca angka negatif dBm karena sering tertukar: -50 dBm seratus kali lebih kuat daripada -70 dBm (setiap beda 10 dB berarti 10 kali daya). Materi ini langsung dipakai pada Tugas Praktikum nomor 1.</aside>
             </section>
 
             <!-- ━━━━━━━━━━━━━━ BAGIAN 2 ━━━━━━━━━━━━━━ -->
             <section class="section-slide" data-topic="Bagian 2: LAN Nirkabel IEEE 802.11 (Wi-Fi) &amp; PAN">
                 <div class="section-part-label">Bagian 2</div>
-                <h2>2. LAN Nirkabel: IEEE 802.11 (Wi-Fi) &amp; PAN</h2>
-                <p class="text-small" style="color: #64748b; margin-top: 10px;">Evolusi Wi-Fi, Arsitektur BSS/ESS,
-                    Scanning, Hidden Terminal &amp; CSMA/CA, Rate Anomaly, serta Bluetooth</p>
-                <aside class="notes">Bagian kedua membedah arsitektur dan protokol Layer 2 IEEE 802.11 (Wi-Fi) secara
-                    utuh dari standar fisik, asosiasi, mekanisme akses CSMA/CA, fenomena Rate Anomaly, hingga PAN
-                    Bluetooth.</aside>
+                <h2>2. Wi-Fi (IEEE 802.11) &amp; Bluetooth (PAN)</h2>
+                <p class="text-small" style="color: #64748b; margin-top: 10px;">Generasi Wi-Fi, BSS/ESS, Scanning, Hidden Terminal &amp; CSMA/CA, Rate Anomaly, &amp; Bluetooth</p>
+                <aside class="notes">Bagian 2 membahas cara kerja Wi-Fi dari evolusi versinya, proses koneksi klien ke AP, protokol CSMA/CA, hingga Bluetooth.</aside>
             </section>
 
             <!-- SLIDE 9 -->
             <section data-topic="Evolusi Standar IEEE 802.11 (Wi-Fi)">
-                <h3>Evolusi Standar IEEE 802.11 (Wi-Fi)</h3>
+                <h3>Perkembangan Standar Wi-Fi (IEEE 802.11)</h3>
                 <div class="card card-compact text-left" style="padding: 12px 16px;">
                     <table class="std-table">
                         <thead>
@@ -1150,9 +1186,9 @@
                                 <th>Standar IEEE</th>
                                 <th>Nama Populer</th>
                                 <th>Tahun</th>
-                                <th>Max Data Rate</th>
+                                <th>Kecepatan Maks</th>
                                 <th>Frekuensi</th>
-                                <th>Jangkauan &amp; Fitur Kunci</th>
+                                <th>Jangkauan &amp; Fitur Utama</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -1162,7 +1198,7 @@
                                 <td>1999–2003</td>
                                 <td>11 – 54 Mbps</td>
                                 <td>2.4 GHz</td>
-                                <td>~30 m indoor; pelopor Wi-Fi massal (DSSS &rarr; OFDM)</td>
+                                <td>~30 m indoor; generasi awal Wi-Fi (DSSS &rarr; OFDM)</td>
                             </tr>
                             <tr>
                                 <td><strong>802.11n</strong></td>
@@ -1170,7 +1206,7 @@
                                 <td>2009</td>
                                 <td>600 Mbps</td>
                                 <td>2.4 / 5 GHz</td>
-                                <td>~70 m indoor; memperkenalkan MIMO multi-antena</td>
+                                <td>~70 m indoor; mulai memakai banyak antena (MIMO)</td>
                             </tr>
                             <tr>
                                 <td><strong>802.11ac</strong></td>
@@ -1178,7 +1214,7 @@
                                 <td>2013</td>
                                 <td>3.47 Gbps</td>
                                 <td>5 GHz</td>
-                                <td>~70 m; kanal lebar 80/160 MHz &amp; MU-MIMO downlink</td>
+                                <td>~70 m; kanal lebar 80/160 MHz &amp; MU-MIMO</td>
                             </tr>
                             <tr>
                                 <td><strong>802.11ax</strong></td>
@@ -1186,7 +1222,7 @@
                                 <td>2020</td>
                                 <td>9.6 – 14 Gbps</td>
                                 <td>2.4 / 5 / 6 GHz</td>
-                                <td>~70 m; OFDMA efisiensi area padat + <em>Target Wake Time</em></td>
+                                <td>~70 m; OFDMA efisien di area padat + hemat baterai (TWT)</td>
                             </tr>
                             <tr>
                                 <td><strong>802.11be</strong></td>
@@ -1194,7 +1230,7 @@
                                 <td>2024</td>
                                 <td>Hingga 46 Gbps</td>
                                 <td>2.4 / 5 / 6 GHz</td>
-                                <td>Kanal 320 MHz + <em>Multi-Link Operation (MLO)</em></td>
+                                <td>Kanal 320 MHz + gabung beberapa pita sekaligus (<em>MLO</em>)</td>
                             </tr>
                             <tr>
                                 <td><strong>802.11ah</strong></td>
@@ -1207,68 +1243,53 @@
                         </tbody>
                     </table>
                     <div class="info-box-green" style="margin-top:10px;">
-                        <strong>Kesamaan Fundamental:</strong> Meskipun laju fisiknya melesat dari 11 Mbps hingga 46
-                        Gbps, seluruh generasi Wi-Fi tetap berakar pada <strong>protokol MAC yang sama
-                            (CSMA/CA)</strong> serta mendukung mode <em>Infrastructure</em> &amp; <em>Ad-Hoc</em>.
+                        <strong>Kesamaan Dasar:</strong> Meski kecepatannya meningkat dari 11 Mbps ke 46 Gbps, seluruh generasi Wi-Fi tetap memakai <strong>protokol akses yang sama (CSMA/CA)</strong> serta mendukung mode <em>Infrastructure</em> dan <em>Ad-Hoc</em>.
                     </div>
                 </div>
-                <aside class="notes">Tabel evolusi sudah diperbarui hingga 802.11be (Wi-Fi 7) dengan Multi-Link
-                    Operation agar materi relevan dengan perangkat modern, sembari menegaskan benang merah CSMA/CA di
-                    seluruh generasi.</aside>
+                <aside class="notes">Mahasiswa tidak perlu menghafal seluruh angka tahun. Cukup pahami polanya: generasi makin baru memakai pita lebih tinggi (hingga 6 GHz) dan kanal lebih lebar, tetapi protokol MAC dasarnya tetap CSMA/CA.</aside>
             </section>
 
             <!-- SLIDE 10 -->
             <section data-topic="Arsitektur BSS, ESS &amp; Kanal 2.4 GHz">
-                <h3>Arsitektur 802.11 (BSS / ESS) &amp; Manajemen Kanal 2.4 GHz</h3>
+                <h3>Arsitektur Wi-Fi (BSS / ESS) &amp; Kanal 2.4 GHz</h3>
                 <div class="layout-text-img">
                     <div class="card card-compact text-left">
                         <ul>
-                            <li><strong>BSS (Basic Service Set):</strong> Sel dasar Wi-Fi dalam mode infrastruktur yang
-                                terdiri atas klien nirkabel + satu <strong>Access Point (AP)</strong>.</li>
-                            <li><strong>ESS (Extended Service Set):</strong> Beberapa BSS terhubung melalui
-                                <em>Distribution System</em> (Switch/Router) memakai <strong>SSID seragam</strong> agar
-                                klien bisa roaming antar-ruangan.
+                            <li><strong>BSS (<em>Basic Service Set</em>):</strong> Satu sel Wi-Fi yang terdiri dari 1 <strong>Access Point (AP)</strong> beserta perangkat yang terhubung padanya.</li>
+                            <li><strong>ESS (<em>Extended Service Set</em>):</strong> Beberapa BSS dihubungkan lewat Switch/Router dengan <strong>SSID yang sama</strong> agar perangkat dapat berpindah ruangan tanpa putus.
                             </li>
-                            <li><strong>Masalah Kanal 2.4 GHz:</strong> Pita 2.4 GHz terbagi ke 11 kanal berjarak hanya
-                                5 MHz, sedangkan lebar satu kanal Wi-Fi adalah <strong>22 MHz</strong>.</li>
+                            <li><strong>Masalah Kanal 2.4 GHz:</strong> Pita 2.4 GHz punya 11 kanal berjarak 5 MHz, sedangkan lebar 1 kanal Wi-Fi adalah <strong>22 MHz</strong>. Karena itu, kanal berdekatan saling tumpang tindih.</li>
                         </ul>
                         <div class="info-box-warn" style="margin-top:8px;">
-                            <strong>Aturan Emas Admin:</strong> Pada 2.4 GHz, gunakan <strong>HANYA Kanal 1, 6, atau
-                                11</strong> (satu-satunya set kanal <em>non-overlapping</em>) agar tidak merusak sinyal
-                            AP tetangga!
+                            <strong>Aturan Kanal 2.4 GHz:</strong> Gunakan <strong>hanya Kanal 1, 6, atau 11</strong> (tiga kanal yang tidak tumpang tindih) agar tidak mengganggu AP tetangga.
                         </div>
                     </div>
                     <div>
                         <img src="images/week14/wifi_80211_bss_channels.svg" class="slide-img"
                             alt="Arsitektur IEEE 802.11 BSS dan Kanal 2.4 GHz">
-                        <p class="img-caption">Topologi BSS/ESS Terhubung Switch &amp; Spektrum Non-Overlapping Kanal 1,
-                            6, 11</p>
+                        <p class="img-caption">Topologi BSS/ESS &amp; 3 Kanal Bebas Tumpang Tindih (1, 6, 11) pada 2.4 GHz</p>
                     </div>
                 </div>
-                <aside class="notes">Tekankan mengapa konfigurasi Wi-Fi di rumah atau kampus tidak boleh memilih Channel
-                    2, 3, atau 4 — karena lebar pita 22 MHz akan menimpa Channel 1 dan 6 sekaligus.</aside>
+                <aside class="notes">Tunjukkan kurva kanal 1, 6, dan 11 di sebelah kanan. Jika kita memilih Channel 3, lebar 22 MHz akan memotong sinyal Channel 1 dan Channel 6 sekaligus.</aside>
             </section>
 
             <!-- SLIDE 11 -->
             <!-- SLIDE 11 (1/2) -->
             <section data-auto-animate data-auto-animate-id="pair11"
                 data-topic="Asosiasi Wi-Fi: Passive Scanning (1/2)">
-                <h4>Proses Asosiasi Wi-Fi (1/2): Passive Scanning</h4>
+                <h4>Cara HP Terhubung ke Wi-Fi (1/2): Passive Scanning</h4>
                 <div class="layout-text-img">
                     <div class="card card-compact text-left" style="padding:0; overflow:hidden;" data-id="left-11-1">
-                        <div class="sec-bar sec-bar-blue"><i class="bi bi-broadcast-pin"></i> 1. Passive Scanning
-                            (Menunggu Beacon)</div>
+                        <div class="sec-bar sec-bar-blue"><i class="bi bi-broadcast-pin"></i> 1. Passive Scanning (Menunggu Beacon)</div>
                         <div class="sec-body" style="border:none; box-shadow:none;">
                             <ol>
-                                <li>Setiap AP secara berkala menyiarkan <strong>Beacon Frame</strong> berisi nama
-                                    jaringan (<code>SSID</code>) dan alamat MAC AP (<code>BSSID</code>).</li>
-                                <li>Host (Laptop/HP) memindai tiap kanal mendengarkan Beacon dari AP 1, AP 2, dst.</li>
-                                <li>Host memilih AP dengan sinyal terkuat, lalu mengirim <em>Association Request
-                                        Frame</em>.</li>
-                                <li>AP membalas <em>Association Response Frame</em>.</li>
+                                <li>Setiap AP rutin menyiarkan <strong>Beacon Frame</strong> berisi nama Wi-Fi (<code>SSID</code>) dan alamat MAC AP (<code>BSSID</code>).</li>
+                                <li>Laptop atau HP memindai kanal sambil mendengarkan Beacon dari AP di sekitar.</li>
+                                <li>Perangkat memilih sinyal terkuat, lalu mengirim <em>Association Request</em>.</li>
+                                <li>AP menyetujui koneksi dengan <em>Association Response</em>.</li>
                             </ol>
                             <div class="info-box" style="margin-top:8px;">
-                                Hemat daya baterai karena klien cukup mendengar pasif hingga siap terhubung.
+                                Lebih hemat baterai karena klien cukup mendengarkan tanpa mengirim sinyal pencarian.
                             </div>
                         </div>
                     </div>
@@ -1283,36 +1304,29 @@
                             <div class="rpanel-spotlight sp-blue" data-id="rspot-11"
                                 style="left: 5%; top: 15%; width: 44%; height: 80%;"></div>
                         </div>
-                        <p class="img-caption" data-id="rcap-11">Klien cukup menyimak Beacon Frame periodik dari Access
-                            Point untuk menghemat baterai.</p>
+                        <p class="img-caption" data-id="rcap-11">Passive Scanning: klien mendengarkan Beacon rutin dari AP agar hemat baterai.</p>
                     </div>
                 </div>
-                <aside class="notes">Bagian 1/2: Passive Scanning menunggu Beacon Frame yang berisi SSID dan BSSID AP
-                    sebelum mengirim Association Request.</aside>
+                <aside class="notes">Pada Passive Scanning, perangkat tidak mengirim permintaan apa pun; ia hanya menunggu Beacon yang rutin dipancarkan tiap AP, lalu memilih sinyal terkuat.</aside>
             </section>
 
             <!-- SLIDE 11 (2/2) -->
             <section data-auto-animate data-auto-animate-id="pair11" data-topic="Asosiasi Wi-Fi: Active Scanning (2/2)">
-                <h4>Proses Asosiasi Wi-Fi (2/2): Active Scanning</h4>
+                <h4>Cara HP Terhubung ke Wi-Fi (2/2): Active Scanning</h4>
                 <div class="layout-text-img">
                     <div class="card card-compact text-left" style="padding:0; overflow:hidden;" data-id="left-11-2">
-                        <div class="sec-bar sec-bar-green"><i class="bi bi-search"></i> 2. Active Scanning (Probe
-                            Request)</div>
+                        <div class="sec-bar sec-bar-green"><i class="bi bi-search"></i> 2. Active Scanning (Probe Request)</div>
                         <div class="sec-body" style="border:none; box-shadow:none;">
                             <ol>
-                                <li>Host proaktif menyiarkan broadcast <strong>Probe Request Frame</strong>: <em>"Adakah
-                                        AP <code>ITERA-WiFi</code> di kanal ini?"</em></li>
-                                <li>Semua AP dalam jangkauan membalas dengan <strong>Probe Response Frame</strong>.</li>
-                                <li>Host memilih AP terbaik, lalu bertukar <em>Association Request</em> &amp;
-                                    <em>Response</em>.
+                                <li>Klien langsung menyiarkan <strong>Probe Request</strong> untuk menanyakan ketersediaan SSID (misal <code>ITERA-WiFi</code>).</li>
+                                <li>Semua AP yang menerima langsung membalas dengan <strong>Probe Response</strong>.</li>
+                                <li>Klien memilih AP terbaik, lalu bertukar <em>Association Request</em> &amp; <em>Response</em>.
                                 </li>
-                                <li><strong>Tahap Lanjut:</strong> Otentikasi keamanan (WPA2/WPA3) diikuti
-                                    <strong>DHCP</strong> untuk memperoleh IP subnet.
+                                <li><strong>Tahap Berikutnya:</strong> Verifikasi keamanan (WPA2/WPA3), lalu meminta alamat IP melalui <strong>DHCP</strong>.
                                 </li>
                             </ol>
                             <div class="info-box-green" style="margin-top:8px;">
-                                Lebih cepat menemukan jaringan, termasuk <em>Hidden SSID</em> yang tidak menyiarkan
-                                Beacon.
+                                Proses pencarian lebih cepat dan mampu mendeteksi <em>Hidden SSID</em> yang tidak menyiarkan Beacon.
                             </div>
                         </div>
                     </div>
@@ -1327,103 +1341,82 @@
                             <div class="rpanel-spotlight sp-green" data-id="rspot-11"
                                 style="left: 51%; top: 15%; width: 44%; height: 80%;"></div>
                         </div>
-                        <p class="img-caption" data-id="rcap-11">Host proaktif menyiarkan Probe Request untuk penemuan
-                            cepat &amp; mendeteksi Hidden SSID.</p>
+                        <p class="img-caption" data-id="rcap-11">Active Scanning: klien aktif mengirim Probe Request agar lebih cepat menemukan AP.</p>
                     </div>
                 </div>
-                <aside class="notes">Bagian 2/2: Scanning -> Association -> Authentication (WPA2/WPA3 P13) -> DHCP IP
-                    Assignment (P06).</aside>
+                <aside class="notes">Pada Active Scanning, perangkat proaktif mengirim Probe Request sehingga tidak perlu menunggu jadwal Beacon. Tegaskan urutan utuh sambungan Wi-Fi: Scan, Association, WPA2/WPA3, lalu DHCP.</aside>
             </section>
 
             <!-- SLIDE 12 (Hidden Terminal + CSMA/CA seamlessly integrated, CDMA removed) -->
             <section data-topic="Hidden Terminal &amp; Protokol MAC CSMA/CA">
                 <h3>Hidden Terminal &amp;</h3>
-                <h4>Protokol MAC Wi-Fi (CSMA/CA)</h4>
+                <h4>Aturan Akses Wi-Fi (CSMA/CA)</h4>
                 <div class="layout-text-img">
                     <div class="card card-compact text-left">
-                        <p style="font-weight:700; color:#b71c1c; margin:0 0 4px 0;">Mengapa CSMA/CD Kabel (Pertemuan 4)
-                            Gagal di Wi-Fi?</p>
+                        <p style="font-weight:700; color:#b71c1c; margin:0 0 4px 0;">Mengapa CSMA/CD Kabel Gagal di Wi-Fi?</p>
                         <ul style="margin-bottom:6px;">
-                            <li><strong>Hidden Terminal:</strong> Node <strong>A</strong> &amp; <strong>C</strong>
-                                sama-sama mendengar AP (<strong>B</strong>), tetapi <em>tidak saling mendengar</em>
-                                akibat terhalang jarak/tembok &rarr; kirim bersamaan &rarr; tabrakan di B!</li>
-                            <li><strong>Self-Interference:</strong> Daya pancar antena lokal jauh lebih kuat dibanding
-                                sinyal terima lemah sehingga radio tidak bisa "mendengar tabrakan" sambil mengirim.</li>
+                            <li><strong>Hidden Terminal:</strong> Laptop <strong>A</strong> &amp; <strong>C</strong> sama-sama menjangkau AP (<strong>B</strong>), tetapi <em>tidak saling mendengar</em> karena jauh atau terhalang tembok. Keduanya bisa mengirim bersamaan sehingga bertabrakan di B.</li>
+                            <li><strong>Self-Interference:</strong> Daya kirim antena sendiri jauh lebih kuat dari sinyal terima, sehingga radio tidak bisa mendeteksi tabrakan sambil mengirim.</li>
                         </ul>
-                        <p style="font-weight:700; color:#1b5e20; margin:0 0 4px 0;">Mekanisme CSMA/CA (Collision
-                            Avoidance):</p>
+                        <p style="font-weight:700; color:#1b5e20; margin:0 0 4px 0;">Cara Kerja CSMA/CA (Mencegah Tabrakan):</p>
                         <ol style="margin-bottom:0;">
-                            <li>Jika kanal kosong selama <strong>DIFS</strong> &rarr; kirim penuh; bila sibuk &rarr;
-                                <strong>Random Backoff</strong>.
+                            <li>Cek kanal kosong selama <strong>DIFS</strong> sebelum mengirim; jika sibuk, tunda dengan waktu acak (<strong>Random Backoff</strong>).
                             </li>
-                            <li>AP <strong>WAJIB</strong> membalas <code>ACK</code> setelah jeda singkat
-                                <strong>SIFS</strong> (jika gagal, CW &times; 2).
+                            <li>AP <strong>wajib</strong> membalas <code>ACK</code> setelah jeda <strong>SIFS</strong>. Jika tidak ada ACK, rentang tunggu digandakan (CW &times; 2).
                             </li>
                         </ol>
                     </div>
                     <div>
                         <img src="images/week14/hidden_terminal_rts_cts.svg" class="slide-img"
                             alt="Hidden Terminal Problem dan Solusi CSMA/CA RTS/CTS">
-                        <p class="img-caption">Masalah Hidden Terminal &amp; Alur Timing DIFS, RTS, CTS, Data, SIFS, dan
-                            ACK</p>
+                        <p class="img-caption">Kasus Hidden Terminal &amp; Urutan Waktu DIFS, RTS, CTS, Data, SIFS, dan ACK</p>
                     </div>
                 </div>
-                <aside class="notes">Dengan menghapus bagian CDMA yang sudah dibahas di Pertemuan 4 dan menggabungkan
-                    Hidden Terminal langsung ke slide CSMA/CA ini, mahasiswa langsung memahami MENGAPA Wi-Fi wajib
-                    memakai Collision Avoidance + link-layer ACK.</aside>
+                <aside class="notes">Tekankan beda utamanya: Ethernet kabel memakai CD (deteksi tabrakan saat mengirim), sedangkan Wi-Fi memakai CA (mencegah tabrakan sebelum mengirim) dan wajib memakai ACK di Layer-2.</aside>
             </section>
 
             <!-- SLIDE 13 -->
             <section data-topic="RTS/CTS &amp; Struktur Frame IEEE 802.11">
-                <h3>Reservasi RTS/CTS &amp;</h3>
-                <h4>Struktur 4-Address Frame 802.11</h4>
+                <h3>Izin Kirim RTS/CTS &amp;</h3>
+                <h4>4 Alamat MAC pada Frame Wi-Fi</h4>
                 <div class="layout-2col">
                     <div class="card card-compact text-left">
                         <p style="font-weight:700; color:#1565c0; margin:0 0 6px 0;"><i class="bi bi-shield-check"></i>
-                            Mekanisme Reservasi Saluran RTS / CTS</p>
+                            Reservasi Jalur dengan RTS / CTS</p>
                         <ol>
-                            <li>Pengirim <strong>A</strong> mengirim frame kontrol super pendek <strong>RTS (Request to
-                                    Send)</strong> ke AP.</li>
-                            <li>AP menyiarkan <strong>CTS (Clear to Send)</strong> ke <em>seluruh</em> sel — didengar A
-                                maupun C (yang tadinya tersembunyi).</li>
-                            <li>Frame CTS membawa nilai waktu pesan (<em>Duration / NAV</em>). Node <strong>C</strong>
-                                otomatis menahan diri (<em>defer</em>) sampai timer NAV habis.</li>
-                            <li><strong>A</strong> mengirim Data Frame besar bebas tabrakan, ditutup <code>ACK</code>
-                                dari AP.</li>
+                            <li>Pengirim <strong>A</strong> mengirim pesan pendek <strong>RTS (<em>Request to Send</em>)</strong> untuk meminta izin kirim ke AP.</li>
+                            <li>AP membalas <strong>CTS (<em>Clear to Send</em>)</strong> ke <em>seluruh</em> area, sehingga Node <strong>C</strong> yang tersembunyi ikut mendengarnya.</li>
+                            <li>Frame CTS menyertakan durasi pengiriman (<em>Duration / NAV</em>). Node <strong>C</strong> otomatis menunda kirim sampai timer NAV habis.</li>
+                            <li><strong>A</strong> mengirim Data tanpa tabrakan, lalu ditutup <code>ACK</code> dari AP.</li>
                         </ol>
                         <div class="info-box" style="margin-top:6px;">
-                            <em>Catatan:</em> RTS tetap bisa bertabrakan dengan RTS lain, tetapi biayanya sangat kecil
-                            dibanding mengulang frame data 1500 byte!
+                            <em>Catatan:</em> RTS tetap bisa bertabrakan, namun kerugiannya sangat kecil karena ukurannya pendek dibanding mengulang frame data 1500 byte.
                         </div>
                     </div>
                     <div class="card card-compact text-left">
                         <p style="font-weight:700; color:#4a148c; margin:0 0 6px 0;"><i
-                                class="bi bi-diagram-2-fill"></i> Anatomi 4 Alamat MAC Frame 802.11</p>
-                        <p>Mengapa frame Wi-Fi punya <strong>4 alamat MAC</strong> (sedangkan Ethernet P04 cuma punya
-                            2)?</p>
+                                class="bi bi-diagram-2-fill"></i> Mengapa Frame Wi-Fi Punya 4 Alamat MAC?</p>
+                        <p>Ethernet kabel hanya memakai 2 alamat MAC, sedangkan Wi-Fi membutuhkan hingga <strong>4 alamat MAC</strong>:</p>
                         <div class="layout-2col" style="gap:6px; margin:6px 0;">
                             <div class="info-box" style="margin:0; font-size:.86em;">
-                                <strong>Addr 1 (Receiver)</strong><br>MAC Wireless tujuan langsung (AP / Host)
+                                <strong>Addr 1 (Receiver)</strong><br>MAC penerima langsung di udara (AP / HP)
                             </div>
                             <div class="info-box-green" style="margin:0; font-size:.86em;">
-                                <strong>Addr 2 (Transmitter)</strong><br>MAC Wireless pengirim langsung
+                                <strong>Addr 2 (Transmitter)</strong><br>MAC pengirim langsung di udara
                             </div>
                             <div class="info-box-warn" style="margin:0; font-size:.86em;">
-                                <strong>Addr 3 (Router MAC)</strong><br>MAC Router Gateway pada subnet kabel
+                                <strong>Addr 3 (Router MAC)</strong><br>MAC Router Gateway di jaringan kabel
                             </div>
                             <div class="info-box-red" style="margin:0; font-size:.86em;">
-                                <strong>Addr 4 (Ad-Hoc/WDS)</strong><br>Khusus bridge nirkabel antar-AP
+                                <strong>Addr 4 (Ad-Hoc/WDS)</strong><br>Khusus sambungan langsung antar-AP
                             </div>
                         </div>
                         <div class="info-box-warn" style="margin-top:6px;">
-                            Karena AP adalah jembatan L2 tanpa IP routing sendiri, <strong>Addr 3</strong> krusial agar
-                            AP tahu MAC Router mana tujuan frame Ethernet 802.3!
+                            AP bekerja sebagai jembatan Layer-2. Karena itu <strong>Addr 3</strong> diperlukan agar AP tahu MAC Router tujuan saat meneruskan frame ke kabel.
                         </div>
                     </div>
                 </div>
-                <aside class="notes">Gunakan skema 4-Address 802.11 untuk menghubungkan Pertemuan 4 (Frame Ethernet 2
-                    MAC) dengan Pertemuan 14 (Access Point L2 Bridge membutuhkan Address 3 untuk mengisi Destination MAC
-                    saat diteruskan ke kabel).</aside>
+                <aside class="notes">Jelaskan cara kerja RTS/CTS dengan ringkas: karena CTS disiarkan oleh AP ke semua arah, node tersembunyi (C) yang tidak mendengar A tetap tahu bahwa saluran sedang dipesan dan menunda kirim sampai timer NAV selesai.</aside>
             </section>
 
             <!-- SLIDE 14 (NEW: 802.11 Rate Anomaly & Cross-Layer TCP Impact) -->
@@ -1435,70 +1428,56 @@
                         <div class="sec-bar sec-bar-red"><i class="bi bi-speedometer"></i> Fenomena 802.11 Rate Anomaly
                         </div>
                         <div class="sec-body">
-                            <p>Bayangkan 1 Access Point melayani dua klien bersamaan: <strong>Laptop A</strong> dekat AP
-                                (<strong>54 Mbps</strong>) dan <strong>HP B</strong> jauh di ujung gedung (turun ke
-                                <strong>1 Mbps</strong> akibat <em>Rate Adaptation</em>):
+                            <p>Misalkan 1 AP melayani 2 perangkat: <strong>Laptop A</strong> dekat AP (<strong>54 Mbps</strong>) dan <strong>HP B</strong> jauh di ujung gedung (turun ke <strong>1 Mbps</strong>):
                             </p>
                             <ul>
-                                <li>Protokol <strong>CSMA/CA</strong> memberi kesempatan transmisi per paket yang adil
-                                    (<em>packet fairness</em>), bukan pembagian waktu udara (<em>airtime fairness</em>).
+                                <li>Aturan <strong>CSMA/CA</strong> memberi jatah giliran per <em>paket</em> secara merata, bukan per <em>lama waktu</em> memakai udara.
                                 </li>
-                                <li><strong>Dampaknya:</strong> HP B butuh waktu udara <strong>~54&times; lebih
-                                        lama</strong> untuk mengirim satu paket 1500 byte, sehingga Laptop A harus
-                                    menunggu jauh lebih lama!</li>
+                                <li>HP B memerlukan waktu udara <strong>~54&times; lebih lama</strong> untuk mengirim 1 paket 1500 byte, sehingga Laptop A ikut menunggu lama.</li>
                             </ul>
                             <div class="info-box-red">
-                                <strong>Hasil Kritis:</strong> Satu perangkat bersinyal lemah di ujung ruangan bisa
-                                menurunkan kecepatan seluruh pengguna di AP tersebut mendekati laju terendah!
+                                <strong>Dampak di Lapangan:</strong> Satu perangkat bersinyal lemah di ujung ruangan dapat menurunkan kecepatan <strong>seluruh pengguna</strong> di AP tersebut.
                             </div>
                         </div>
                     </div>
                     <div class="img-col rpanel-stage" data-id="rpanel-14">
                         <div class="rpanel-badge rpanel-badge-red" data-id="rbadge-14">
-                            <span class="rpanel-dot"></span> Fokus 1/2: Antrean Airtime 1 Mbps
+                            <span class="rpanel-dot"></span> Fokus 1/2: 1 Klien Lambat Menahan Semua
                         </div>
                         <div class="rpanel-frame" data-id="rframe-14">
                             <img src="images/week14/wifi_rate_anomaly_analogy.jpg" class="slide-img rpanel-img-enter"
                                 data-id="rimg-14-1"
-                                alt="Analogi 802.11 Rate Anomaly: HP lambat 1 Mbps memblokir laptop 54 Mbps">
+                                alt="Ilustrasi 802.11 Rate Anomaly: HP lambat 1 Mbps memperlambat laptop 54 Mbps">
                             <div class="rpanel-spotlight sp-red" data-id="rspot-14"
                                 style="left: 11%; top: 27%; width: 65%; height: 58%;"></div>
                         </div>
-                        <p class="img-caption" data-id="rcap-14">Satu perangkat bersinyal lemah (1 Mbps) menyita waktu
-                            udara ~54&times; lebih lama &amp; menahan seluruh klien.</p>
+                        <p class="img-caption" data-id="rcap-14">Satu HP lambat (1 Mbps) memakai waktu udara ~54&times; lebih lama sehingga memperlambat klien lain.</p>
                     </div>
                 </div>
-                <aside class="notes">Bagian 1/2: Jelaskan mengapa AP enterprise membatasi minimum basic rate agar klien
-                    lemah tidak menimbulkan Rate Anomaly.</aside>
+                <aside class="notes">Jelaskan alasan admin Wi-Fi di kampus atau kantor sering membatasi minimum data rate: satu klien 1 Mbps menyita waktu udara jauh lebih lama sehingga klien 54 Mbps di dekat AP ikut melambat.</aside>
             </section>
 
             <!-- SLIDE 14 (2/2) -->
             <section data-auto-animate data-auto-animate-id="pair14" data-topic="Pengaruh Radio Loss ke TCP (2/2)">
-                <h4>Performa Wi-Fi (2/2): Dampak Noise ke TCP</h4>
+                <h4>Performa Wi-Fi (2/2): Dampak Gangguan Radio ke TCP</h4>
                 <div class="layout-text-img">
                     <div class="card card-compact text-left" style="padding:0; overflow:hidden;" data-id="left-14-2">
-                        <div class="sec-bar sec-bar-purple"><i class="bi bi-layers-half"></i> Pengaruh Radio ke TCP
-                            (Pertemuan 5)</div>
+                        <div class="sec-bar sec-bar-purple"><i class="bi bi-layers-half"></i> Salah Paham TCP di Jaringan Nirkabel</div>
                         <div class="sec-body">
-                            <p>Pada <strong>Pertemuan 5</strong>, TCP mengasumsikan setiap kehilangan paket berasal dari
-                                <strong>antrean router yang penuh (Congestion)</strong>. Di jaringan nirkabel, asumsi
-                                ini sering keliru:
+                            <p>Pada <strong>Pertemuan 5</strong>, TCP menganggap setiap paket hilang menandakan <strong>jaringan sedang macet (Congestion)</strong>. Di Wi-Fi, asumsi ini sering meleset:
                             </p>
                             <ul>
-                                <li>Paket hilang karena <em>noise/BER sesaat</em> atau <em>jeda handoff</em> tetap
-                                    memicu TCP memangkas <strong>Congestion Window (cwnd)</strong> separuh (AIMD)!</li>
-                                <li>Akibatnya throughput turun padahal bandwidth Internet sebenarnya masih kosong.</li>
+                                <li>Paket hilang karena gangguan sinyal atau jeda pindah AP tetap membuat TCP memangkas kecepatan kirim (<strong>cwnd</strong>) menjadi separuh (AIMD).</li>
+                                <li>Akibatnya transfer terasa lambat padahal kapasitas bandwidth masih tersedia.</li>
                             </ul>
                             <div class="info-box-green">
-                                <strong>Mitigasi Modern:</strong> Wi-Fi link-layer <code>ARQ/ACK</code> cepat mencoba
-                                ulang di Layer 2 sebelum TCP sadar, serta algoritma modern seperti <strong>TCP
-                                    BBR</strong> &amp; <strong>Airtime Fairness</strong> pada AP!
+                                <strong>Cara Mengatasi:</strong> Wi-Fi mengirim ulang cepat di Layer-2 (<code>ARQ/ACK</code>) sebelum TCP sadar, dibantu algoritma <strong>TCP BBR</strong> dan <strong>Airtime Fairness</strong> pada AP.
                             </div>
                         </div>
                     </div>
                     <div class="img-col rpanel-stage" data-id="rpanel-14">
                         <div class="rpanel-badge rpanel-badge-purple" data-id="rbadge-14">
-                            <span class="rpanel-dot"></span> Fokus 2/2: Noise Radio vs cwnd TCP
+                            <span class="rpanel-dot"></span> Fokus 2/2: Noise Radio vs Kecepatan TCP
                         </div>
                         <div class="rpanel-frame" data-id="rframe-14">
                             <img src="images/week14/wifi_tcp_loss_confusion.jpg" class="slide-img rpanel-img-enter"
@@ -1507,30 +1486,24 @@
                             <div class="rpanel-spotlight sp-purple" data-id="rspot-14"
                                 style="left: 46%; top: 30%; width: 51%; height: 57%;"></div>
                         </div>
-                        <p class="img-caption" data-id="rcap-14">TCP mengira packet loss akibat noise radio adalah
-                            kongesti router, lalu memangkas cwnd 50%.</p>
+                        <p class="img-caption" data-id="rcap-14">TCP salah mengira paket hilang akibat noise sebagai kemacetan, lalu memotong cwnd 50%.</p>
                     </div>
                 </div>
-                <aside class="notes">Bagian 2/2: Hubungkan materi TCP Pertemuan 5 dengan layer-2 Wi-Fi ARQ serta
-                    algoritma BBR dan Airtime Fairness.</aside>
+                <aside class="notes">Hubungkan kembali dengan Pertemuan 5: TCP tidak bisa membedakan paket hilang karena router penuh dengan paket rusak karena gangguan udara. Maka Layer-2 Wi-Fi langsung mengulang pengiriman lebih dulu.</aside>
             </section>
 
             <!-- SLIDE 15 -->
             <!-- SLIDE 15 (1/2) -->
             <section data-auto-animate data-auto-animate-id="pair15" data-topic="Bluetooth Piconet &amp; FHSS (1/2)">
-                <h4>Personal Area Networks (1/2): Topologi Piconet</h4>
+                <h4>Jaringan Jarak Dekat / PAN (1/2): Bluetooth Piconet</h4>
                 <div class="layout-text-img">
                     <div class="card card-compact text-left" data-id="left-15-1">
                         <p style="font-weight:700; color:#1565c0; margin:0 0 6px 0;"><i class="bi bi-bluetooth"></i>
-                            Karakteristik &amp; Topologi Piconet</p>
+                            Cara Kerja &amp; Topologi Piconet</p>
                         <ul>
-                            <li><strong>Jangkauan &amp; Pita:</strong> Diameter &lt; 10 m pada pita <strong>2.4 – 2.485
-                                    GHz (ISM)</strong>, laju 2–3 Mbps, tanpa Access Point maupun router.</li>
-                            <li><strong>Arsitektur Master / Client (Piconet):</strong> 1 Master Controller mengatur
-                                detak jam serta giliran kirim (<em>polling</em>) untuk maksimal <strong>7 Active
-                                    Client</strong> (+ ratusan perangkat <em>Parked</em>).</li>
-                            <li><strong>FHSS (Frequency Hopping):</strong> Melompati 79 kanal secara acak (1.600
-                                lompatan/detik) untuk menghindari interferensi Wi-Fi.</li>
+                            <li><strong>Jarak &amp; Frekuensi:</strong> Jarak dekat (&lt; 10 m) di pita <strong>2.4 – 2.485 GHz</strong>, kecepatan 2–3 Mbps, tanpa router maupun AP.</li>
+                            <li><strong>Sistem 1 Master (Piconet):</strong> Satu perangkat <strong>Master</strong> (misal HP) mengatur giliran kirim (<em>polling</em>) untuk maksimal <strong>7 Active Client</strong> (TWS, mouse, smartwatch) ditambah perangkat tidur (<em>Parked</em>).</li>
+                            <li><strong>FHSS (Lompat Frekuensi):</strong> Berpindah acak di 79 kanal sebanyak 1.600 kali/detik agar tidak bentrok dengan sinyal Wi-Fi.</li>
                         </ul>
                     </div>
                     <div class="img-col rpanel-stage" data-id="rpanel-15">
@@ -1544,37 +1517,31 @@
                             <div class="rpanel-spotlight sp-blue" data-id="rspot-15"
                                 style="left: 3%; top: 14%; width: 63%; height: 68%;"></div>
                         </div>
-                        <p class="img-caption" data-id="rcap-15">1 Master mengoordinasikan hingga 7 Active Client lewat
-                            polling TDM + lompatan kanal FHSS.</p>
+                        <p class="img-caption" data-id="rcap-15">1 Master mengatur sampai 7 perangkat aktif dengan giliran TDM + lompatan kanal FHSS.</p>
                     </div>
                 </div>
-                <aside class="notes">Bagian 1/2: Jelaskan topologi terpusat Bluetooth Piconet (<10 m) serta ketahanan
-                        FHSS 1.600 lompatan/detik terhadap Wi-Fi.</aside>
+                <aside class="notes">Jelaskan mengapa Bluetooth jarang terganggu Wi-Fi walau sama-sama memakai pita 2.4 GHz: karena Bluetooth melompat di 79 kanal sebanyak 1.600 kali per detik (FHSS).</aside>
             </section>
 
             <!-- SLIDE 15 (2/2) -->
             <section data-auto-animate data-auto-animate-id="pair15"
                 data-topic="Bluetooth Low Energy &amp; Privasi (2/2)">
-                <h3>Personal Area Networks (2/2): Bluetooth Low Energy</h3>
+                <h3>Jaringan Jarak Dekat / PAN (2/2): Bluetooth Low Energy</h3>
                 <div class="layout-text-img">
                     <div class="card card-compact text-left" data-id="left-15-2">
                         <p style="font-weight:700; color:#1b5e20; margin:0 0 6px 0;"><i class="bi bi-cpu-fill"></i>
-                            Bluetooth Low Energy (BLE) &amp; Efisiensi</p>
+                            Bluetooth Low Energy (BLE)</p>
                         <ul>
-                            <li>Dirancang untuk sensor IoT, smartwatch, beacon indoor, dan perangkat medis berdaya
-                                baterai koin (hemat energi ekstrem).</li>
-                            <li><strong>Studi Kasus Privasi (Exposure Notification):</strong> Menyiarkan pengenal
-                                kriptografis acak sementara (<em>ephemeral ID</em>) via BLE untuk mendeteksi kedekatan
-                                jarak tanpa pelacakan GPS.</li>
+                            <li>Dirancang sangat hemat daya untuk sensor IoT, smartwatch, pelacak barang (AirTag), dan alat kesehatan dengan baterai koin.</li>
+                            <li><strong>Contoh Privasi (<em>Exposure Notification</em>):</strong> HP memancarkan kode acak sementara (<em>ephemeral ID</em>) lewat BLE untuk mencatat jarak kontak tanpa melacak lokasi GPS.</li>
                         </ul>
                         <div class="info-box-green" style="margin-top:8px;">
-                            <strong>Beda Kunci vs Wi-Fi:</strong> Bluetooth memakai koordinasi terpusat berbasis
-                            <em>polling</em> Master (TDM/FHSS), sehingga bebas tabrakan acak seperti CSMA/CA.
+                            <strong>Bedanya dengan Wi-Fi:</strong> Bluetooth diatur bergiliran oleh 1 Master (<em>polling</em>), sehingga tidak berebut jalur acak seperti CSMA/CA pada Wi-Fi.
                         </div>
                     </div>
                     <div class="img-col rpanel-stage" data-id="rpanel-15">
                         <div class="rpanel-badge rpanel-badge-green" data-id="rbadge-15">
-                            <span class="rpanel-dot"></span> Fokus 2/2: BLE Sensor &amp; Wearable
+                            <span class="rpanel-dot"></span> Fokus 2/2: Sensor &amp; Wearable BLE
                         </div>
                         <div class="rpanel-frame" data-id="rframe-15">
                             <img src="images/week14/bluetooth_piconet_ble_fhss.jpg" class="slide-img" data-id="rimg-15"
@@ -1582,77 +1549,60 @@
                             <div class="rpanel-spotlight sp-green" data-id="rspot-15"
                                 style="left: 66%; top: 43%; width: 31%; height: 40%;"></div>
                         </div>
-                        <p class="img-caption" data-id="rcap-15">BLE menghemat daya baterai koin untuk sensor IoT,
-                            wearable, dan siaran ephemeral ID.</p>
+                        <p class="img-caption" data-id="rcap-15">BLE menghemat baterai koin untuk smartwatch, sensor IoT, dan pelacak jarak dekat.</p>
                     </div>
                 </div>
-                <aside class="notes">Bagian 2/2: Tutup Bagian 2 dengan membandingkan koordinasi polling terpusat
-                    Bluetooth melawan CSMA/CA terdistribusi Wi-Fi.</aside>
+                <aside class="notes">Tutup Bagian 2 dengan perbandingan singkat: Wi-Fi memakai perebutan kanal (CSMA/CA) untuk akses internet cepat, sedangkan Bluetooth diatur terpusat oleh 1 Master (polling) untuk jarak dekat dan hemat daya.</aside>
             </section>
 
             <!-- ━━━━━━━━━━━━━━ BAGIAN 3 ━━━━━━━━━━━━━━ -->
             <section class="section-slide" data-topic="Bagian 3: Jaringan Seluler 4G LTE &amp; 5G NR">
                 <div class="section-part-label">Bagian 3</div>
-                <h2>3. Jaringan Seluler: 4G LTE &amp; 5G New Radio</h2>
-                <p class="text-small" style="color: #64748b; margin-top: 10px;">Arsitektur Radio Access Network, Core
-                    EPC All-IP, OFDM Multiplexing &amp; Evolusi 5G</p>
-                <aside class="notes">Masuk ke bagian ketiga: jaringan seluler skala WAN (4G LTE dan 5G NR). Slide
-                    pengantar perbandingan edge/core sebelumnya telah dihapus karena sudah dibahas di Pertemuan 1.
-                </aside>
+                <h2>3. Jaringan Seluler: 4G LTE &amp; 5G NR</h2>
+                <p class="text-small" style="color: #64748b; margin-top: 10px;">Menara Seluler (RAN), Jaringan Inti 4G (EPC), Pembagian Frekuensi OFDM, &amp; Teknologi 5G</p>
+                <aside class="notes">Bagian 3 membahas jaringan seluler 4G LTE dan 5G yang digunakan ponsel saat berada di luar jangkauan Wi-Fi.</aside>
             </section>
 
             <!-- SLIDE 17 -->
             <section data-topic="Arsitektur 4G LTE: RAN &amp; Core EPC">
-                <h3>Arsitektur 4G LTE: RAN &amp; Enhanced Packet Core (EPC)</h3>
+                <h3>Arsitektur 4G LTE: Menara (RAN) &amp; Core EPC</h3>
                 <div class="layout-text-img">
                     <div class="card card-compact text-left">
                         <ul>
-                            <li><strong>UE (User Equipment):</strong> Smartphone/IoT dengan identitas unik global
-                                <strong>IMSI 64-bit</strong> di dalam kartu SIM (terpisah dari alamat IP).
+                            <li><strong>UE (<em>User Equipment</em>):</strong> Ponsel atau perangkat pengguna dengan identitas kartu SIM unik global bernama <strong>IMSI 64-bit</strong>.
                             </li>
-                            <li><strong>eNode-B (Base Station):</strong> Menara pemancar di tepi jaringan; mengatur
-                                penjadwalan radio dan koordinasi <em>handoff</em> antar-menara.</li>
-                            <li><strong>MME (Mobility Management Entity):</strong> Otak <em>Control Plane</em>;
-                                menangani otentikasi (bersama database <strong>HSS</strong>), <em>paging</em> lokasi UE,
-                                &amp; pendirian tunnel.</li>
-                            <li><strong>S-GW &amp; P-GW:</strong> Router jalur <em>Data Plane</em> All-IP yang
-                                menjalankan NAT serta terowongan GTP menuju Internet publik.</li>
+                            <li><strong>eNode-B (Menara BTS 4G):</strong> Mengatur sinyal radio ke ponsel dan mengoordinasikan perpindahan sinyal (<em>handoff</em>) antar-menara.</li>
+                            <li><strong>MME &amp; HSS (<em>Control Plane</em>):</strong> <strong>MME</strong> mengatur otentikasi, pencarian lokasi HP (<em>paging</em>), dan pindah menara; <strong>HSS</strong> menyimpan data pelanggan operator.</li>
+                            <li><strong>S-GW &amp; P-GW (<em>Data Plane</em>):</strong> Router inti yang mengalirkan paket internet pengguna lewat terowongan <strong>GTP</strong> ke Internet publik.</li>
                         </ul>
                     </div>
                     <div>
                         <img src="images/week14/cellular_4g_epc_vs_5g.svg" class="slide-img"
                             alt="Arsitektur All-IP 4G LTE EPC dan Tiga Pilar 5G NR">
-                        <p class="img-caption">Pemisahan Control/Data Plane pada 4G EPC &amp; Tiga Pilar Layanan 5G
-                            IMT-2020</p>
+                        <p class="img-caption">Pemisahan Jalur Kontrol (MME/HSS) &amp; Jalur Data (S-GW/P-GW) di 4G LTE serta 3 Pilar 5G</p>
                     </div>
                 </div>
-                <aside class="notes">Gunakan diagram atas pada SVG untuk menunjukkan pemisahan tegas antara jalur
-                    pensinyalan Control Plane (eNode-B &lt;-&gt; MME &lt;-&gt; HSS) dan jalur paket pengguna Data Plane
-                    (UE &lt;-&gt; eNode-B &lt;-&gt; S-GW &lt;-&gt; P-GW).</aside>
+                <aside class="notes">Tunjukkan gambar atas: garis putus-putus adalah jalur kontrol (MME dan HSS), sedangkan garis tebal adalah jalur paket data pengguna (HP ke eNode-B, S-GW, P-GW, lalu Internet).</aside>
             </section>
 
             <!-- SLIDE 18 -->
             <!-- SLIDE 18 (1/2) -->
             <section data-auto-animate data-auto-animate-id="pair18" data-topic="Multiplexing Seluler OFDM (1/2)">
-                <h4>Akses Radio Seluler (1/2): Multiplexing OFDM</h4>
+                <h4>Akses Radio Seluler (1/2): Cara Bagi Sinyal OFDM</h4>
                 <div class="layout-text-img">
                     <div class="card card-compact text-left" data-id="left-18-1">
                         <p style="font-weight:700; color:#1565c0; margin:0 0 6px 0;"><i
-                                class="bi bi-grid-3x3-gap-fill"></i> Multiplexing Seluler: OFDM (4G/5G)</p>
+                                class="bi bi-grid-3x3-gap-fill"></i> Pembagian Kanal Seluler: OFDM (4G/5G)</p>
                         <ul>
-                            <li>Beroperasi di pita berlisensi (600, 700, 850, 1800, 2100, 2600 MHz) dengan kanal
-                                <em>uplink/downlink</em> terpisah tanpa interferensi liar.
+                            <li>Berjalan di pita frekuensi berlisensi operator (600–2600 MHz), sehingga lebih bebas dari interferensi liar dibanding Wi-Fi.
                             </li>
-                            <li><strong>OFDM (Orthogonal Frequency Division Multiplexing):</strong> Membagi spektrum ke
-                                ribuan <em>sub-carrier</em> sempit serta membagi waktu dalam slot milidetik (grid
-                                frekuensi-waktu).</li>
-                            <li>Base station menjadwalkan "kotak waktu-frekuensi" secara dinamis ke ratusan ponsel
-                                sekaligus demi laju ratusan Mbps.</li>
+                            <li><strong>OFDM (<em>Orthogonal Frequency Division Multiplexing</em>):</strong> Membagi spektrum menjadi kotak kecil gabungan <strong>frekuensi (sub-carrier)</strong> dan <strong>slot waktu milidetik</strong>.</li>
+                            <li>Menara membagikan kotak waktu-frekuensi ini secara dinamis ke ratusan ponsel sekaligus agar kecepatan tetap terjaga.</li>
                         </ul>
                     </div>
                     <div class="img-col rpanel-stage" data-id="rpanel-18">
                         <div class="rpanel-badge rpanel-badge-blue" data-id="rbadge-18">
-                            <span class="rpanel-dot"></span> Fokus 1/2: Grid Frekuensi-Waktu
+                            <span class="rpanel-dot"></span> Fokus 1/2: Kotak Frekuensi &amp; Waktu
                         </div>
                         <div class="rpanel-frame" data-id="rframe-18">
                             <img src="images/week14/cellular_ofdm_resource_grid.jpg" class="slide-img rpanel-img-enter"
@@ -1661,36 +1611,30 @@
                             <div class="rpanel-spotlight sp-blue" data-id="rspot-18"
                                 style="left: 3%; top: 30%; width: 76%; height: 66%;"></div>
                         </div>
-                        <p class="img-caption" data-id="rcap-18">eNode-B/gNode-B mengalokasikan blok sub-carrier &amp;
-                            slot milidetik secara dinamis ke banyak user.</p>
+                        <p class="img-caption" data-id="rcap-18">Menara 4G/5G membagi kotak frekuensi dan waktu untuk banyak pengguna sekaligus.</p>
                     </div>
                 </div>
-                <aside class="notes">Bagian 1/2: Jelaskan bagaimana OFDM membagi spektrum berlisensi menjadi ribuan
-                    kotak waktu-frekuensi ortogonal tanpa interferensi.</aside>
+                <aside class="notes">Tunjukkan grid di sebelah kanan: sumbu vertikal adalah sub-carrier frekuensi dan sumbu horizontal adalah waktu. Menara menjadwalkan tiap kotak kepada pengguna sesuai beban datanya.</aside>
             </section>
 
             <!-- SLIDE 18 (2/2) -->
             <section data-auto-animate data-auto-animate-id="pair18" data-topic="Visi &amp; Arsitektur 5G NR (2/2)">
-                <h4>Evolusi Seluler (2/2): Arsitektur 5G New Radio</h4>
+                <h4>Evolusi Seluler (2/2): Teknologi 5G New Radio</h4>
                 <div class="layout-text-img">
                     <div class="card card-compact text-left" data-id="left-18-2">
                         <p style="font-weight:700; color:#5b21b6; margin:0 0 6px 0;"><i
-                                class="bi bi-lightning-charge-fill"></i> Visi &amp; Arsitektur 5G New Radio (NR)</p>
+                                class="bi bi-lightning-charge-fill"></i> Keunggulan &amp; Cara Kerja 5G NR</p>
                         <ul>
-                            <li>Target lompatan <strong>10&times; Bitrate</strong>, <strong>Latency &lt;1 ms</strong>,
-                                dan <strong>100&times; Traffic Capacity</strong>.</li>
-                            <li><strong>2 Pita Spektrum:</strong> <em>FR1 (450 MHz–6 GHz)</em> untuk jangkauan luas
-                                &amp; <em>FR2 Millimeter Wave (24–52 GHz)</em> ultra-cepat.</li>
-                            <li><strong>Massive MIMO &amp; Pico-cells:</strong> Karena mmWave tidak tembus tembok (jarak
-                                10–100 m), dibutuhkan antena pengarah (<em>Beamforming</em>) &amp; sel mikro padat!</li>
-                            <li><strong>3 Pilar IMT-2020:</strong> <strong>eMBB</strong> (Video/AR),
-                                <strong>URLLC</strong> (Medis/Otonom), &amp; <strong>mMTC</strong> (Smart City IoT).
+                            <li>Target peningkatan 5G: <strong>10&times; lebih cepat</strong>, <strong>delay &lt;1 ms</strong>, dan <strong>100&times; kapasitas perangkat</strong>.</li>
+                            <li><strong>2 Pita Frekuensi:</strong> <em>FR1 (450 MHz–6 GHz)</em> untuk cakupan luas, dan <em>FR2 mmWave (24–52 GHz)</em> untuk kecepatan tertinggi.</li>
+                            <li><strong>Massive MIMO &amp; Beamforming:</strong> Karena mmWave sulit menembus tembok (jarak 10–100 m), antena menembakkan sinyal terarah (<em>Beamforming</em>) dan memakai banyak sel kecil (<em>pico-cell</em>).</li>
+                            <li><strong>3 Layanan Utama 5G:</strong> <strong>eMBB</strong> (Video 4K/AR), <strong>URLLC</strong> (Mobil Otonom/Medis), &amp; <strong>mMTC</strong> (Ribuan Sensor Smart City).
                             </li>
                         </ul>
                     </div>
                     <div class="img-col rpanel-stage" data-id="rpanel-18">
                         <div class="rpanel-badge rpanel-badge-purple" data-id="rbadge-18">
-                            <span class="rpanel-dot"></span> Fokus 2/2: FR1 vs FR2 Beamforming
+                            <span class="rpanel-dot"></span> Fokus 2/2: FR1 Luas vs FR2 mmWave
                         </div>
                         <div class="rpanel-frame" data-id="rframe-18">
                             <img src="images/week14/cellular_5g_fr1_fr2_architecture.jpg"
@@ -1699,45 +1643,37 @@
                             <div class="rpanel-spotlight sp-purple" data-id="rspot-18"
                                 style="left: 7%; top: 21%; width: 90%; height: 76%;"></div>
                         </div>
-                        <p class="img-caption" data-id="rcap-18">Kombinasi cakupan luas FR1 dan pico-cell mmWave FR2
-                            ber-Beamforming menopang eMBB, URLLC, &amp; mMTC.</p>
+                        <p class="img-caption" data-id="rcap-18">Gabungan cakupan luas FR1 dan menara mikro mmWave FR2 untuk eMBB, URLLC, &amp; mMTC.</p>
                     </div>
                 </div>
-                <aside class="notes">Bagian 2/2: Kaitkan keterbatasan jarak mmWave FR2 (10-100 m) kembali ke rumus
-                    redaman Path Loss pada Bagian 1.</aside>
+                <aside class="notes">Kaitkan lagi dengan rumus Path Loss di Bagian 1: karena frekuensi 5G mmWave sangat tinggi (24–52 GHz), jaraknya pendek (10–100 m) sehingga menara dipasang lebih rapat di area padat.</aside>
             </section>
 
             <!-- ━━━━━━━━━━━━━━ BAGIAN 4 ━━━━━━━━━━━━━━ -->
             <section class="section-slide" data-topic="Bagian 4: Manajemen Mobilitas &amp; Mobile IP">
                 <div class="section-part-label">Bagian 4</div>
                 <h2>4. Manajemen Mobilitas &amp; Mobile IP</h2>
-                <p class="text-small" style="color: #64748b; margin-top: 10px;">Tantangan Roaming IP, Indirect vs Direct
-                    Routing, Mobile IP (HA/FA/CoA), Handoff &amp; GTP Tunneling</p>
-                <aside class="notes">Bagian keempat membahas tantangan Layer-3 ketika perangkat berpindah titik koneksi
-                    (PoA) dari satu jaringan IP ke jaringan lain tanpa memutus koneksi aplikasi.</aside>
+                <p class="text-small" style="color: #64748b; margin-top: 10px;">Masalah Pindah Jaringan, Indirect vs Direct Routing, Mobile IP (HA/FA/CoA), &amp; Handoff 4G</p>
+                <aside class="notes">Bagian 4 menjelaskan cara menjaga panggilan video atau unduhan tetap berjalan saat perangkat berpindah jaringan IP.</aside>
             </section>
 
             <!-- SLIDE 20 -->
             <!-- SLIDE 20 (1/2) -->
             <section data-auto-animate data-auto-animate-id="pair20" data-topic="Tantangan Mobilitas Layer-3 (1/2)">
-                <h3>Tantangan Mobilitas Layer-3 (1/2): Mengapa Sulit?</h3>
+                <h3>Masalah Pindah Jaringan di Layer-3 (1/2)</h3>
                 <div class="layout-text-img">
                     <div class="card card-compact text-left" data-id="left-20-1">
                         <p style="font-weight:700; color:#b71c1c; margin:0 0 6px 0;"><i
-                                class="bi bi-question-circle-fill"></i> Mengapa Mobilitas Sulit di Layer-3 (IP)?</p>
+                                class="bi bi-question-circle-fill"></i> Mengapa Pindah Jaringan Memutus Koneksi?</p>
                         <ul>
-                            <li>Saat pengguna berpindah dari Wi-Fi kampus ke 4G atau antar-kota, titik lampiran jaringan
-                                (<em>PoA</em>) terus berganti.</li>
-                            <li>Jika alamat IP perangkat berubah di tengah jalan, koneksi <strong>TCP 4-tuple</strong>
-                                (<em>Src IP, Src Port, Dst IP, Dst Port</em>) untuk video call/unduhan <strong>langsung
-                                    putus</strong>!</li>
-                            <li>Di sisi lain, mustahil menyiarkan rute <code>/32</code> miliaran ponsel via BGP global
-                                setiap detik (tabel routing Internet meledak).</li>
+                            <li>Saat pengguna berpindah dari Wi-Fi ke 4G atau antar-kota, titik sambungan (<em>PoA</em>) ikut berubah.</li>
+                            <li>Jika alamat IP perangkat berubah di tengah sesi, koneksi <strong>TCP 4-tuple</strong> (<em>Src IP, Src Port, Dst IP, Dst Port</em>) untuk video call atau unduhan <strong>langsung putus</strong>.</li>
+                            <li>Kita juga tidak mungkin menyiarkan rute <code>/32</code> milik miliaran HP ke BGP global setiap detik karena tabel routing dunia akan terlalu besar.</li>
                         </ul>
                     </div>
                     <div class="img-col rpanel-stage" data-id="rpanel-20">
                         <div class="rpanel-badge rpanel-badge-red" data-id="rbadge-20">
-                            <span class="rpanel-dot"></span> Fokus 1/2: Jaga Identitas &amp; Socket TCP
+                            <span class="rpanel-dot"></span> Fokus 1/2: IP Tetap Agar TCP Tidak Putus
                         </div>
                         <div class="rpanel-frame" data-id="rframe-20">
                             <img src="images/week14/mobile_ip_home_vs_coa.jpg" class="slide-img rpanel-img-enter"
@@ -1746,36 +1682,29 @@
                             <div class="rpanel-spotlight sp-red" data-id="rspot-20"
                                 style="left: 4%; top: 16%; width: 43%; height: 79%;"></div>
                         </div>
-                        <p class="img-caption" data-id="rcap-20">Identitas permanen (Home Address) harus dijaga agar
-                            koneksi TCP 4-tuple tidak putus saat berpindah.</p>
+                        <p class="img-caption" data-id="rcap-20">Alamat identitas tetap (Home Address) harus dijaga agar koneksi TCP tidak terputus.</p>
                     </div>
                 </div>
-                <aside class="notes">Bagian 1/2: Tekankan bahwa mengganti IP di tengah sesi langsung memutus TCP
-                    4-tuple, sedangkan mengumumkan /32 ke BGP global tidak mungkin.</aside>
+                <aside class="notes">Tekankan dua batasan sekaligus: mengganti IP di tengah jalan memutus TCP 4-tuple, sementara mengumumkan rute /32 tiap ponsel ke BGP global tidak memungkinkan.</aside>
             </section>
 
             <!-- SLIDE 20 (2/2) -->
             <section data-auto-animate data-auto-animate-id="pair20"
                 data-topic="Terminologi Arsitektur Mobilitas (2/2)">
-                <h3>Arsitektur Mobilitas (2/2): 4 Istilah Kunci</h3>
+                <h3>4 Istilah Penting Mobilitas (2/2)</h3>
                 <div class="layout-text-img">
                     <div class="card card-compact text-left" data-id="left-20-2">
-                        <p style="font-weight:700; color:#1565c0; margin:0 0 6px 0;"><i class="bi bi-tags-fill"></i> 4
-                            Istilah Kunci Arsitektur Mobilitas</p>
+                        <p style="font-weight:700; color:#1565c0; margin:0 0 6px 0;"><i class="bi bi-tags-fill"></i> Memisahkan Alamat Tetap &amp; Alamat Sementara</p>
                         <ul>
-                            <li><strong>Home Network:</strong> Jaringan rumah permanen tempat identitas perangkat
-                                (<em>Permanent IP / SIM</em>) terdaftar resmi.</li>
-                            <li><strong>Home Agent / HSS:</strong> Entitas di Home Network yang melacak lokasi terkini
-                                perangkat yang sedang pergi.</li>
-                            <li><strong>Visited Network:</strong> Jaringan asing tempat perangkat sedang
-                                berkunjung/<em>roaming</em> saat ini.</li>
-                            <li><strong>Care-of Address (CoA / Visited IP):</strong> Alamat IP sementara dari Visited
-                                Network agar paket tetap dapat dirutekan ke lokasi baru.</li>
+                            <li><strong>Home Network:</strong> Jaringan asal tempat alamat permanen perangkat terdaftar resmi.</li>
+                            <li><strong>Home Agent / HSS:</strong> Perangkat di Home Network yang mencatat lokasi terbaru perangkat saat sedang pergi.</li>
+                            <li><strong>Visited Network:</strong> Jaringan tempat baru yang sedang dikunjungi perangkat (<em>roaming</em>).</li>
+                            <li><strong>Care-of Address (CoA):</strong> Alamat IP sementara dari Visited Network agar paket tetap bisa dikirim ke lokasi baru.</li>
                         </ul>
                     </div>
                     <div class="img-col rpanel-stage" data-id="rpanel-20">
                         <div class="rpanel-badge rpanel-badge-blue" data-id="rbadge-20">
-                            <span class="rpanel-dot"></span> Fokus 2/2: Home Agent &harr; Care-of Addr
+                            <span class="rpanel-dot"></span> Fokus 2/2: Home Agent &harr; Care-of Address
                         </div>
                         <div class="rpanel-frame" data-id="rframe-20">
                             <img src="images/week14/mobile_ip_home_vs_coa.jpg" class="slide-img" data-id="rimg-20"
@@ -1783,115 +1712,91 @@
                             <div class="rpanel-spotlight sp-blue" data-id="rspot-20"
                                 style="left: 30%; top: 16%; width: 66%; height: 79%;"></div>
                         </div>
-                        <p class="img-caption" data-id="rcap-20">Pemisahan alamat identitas (Home Address) dari alamat
-                            rute lokasi baru (Care-of Address).</p>
+                        <p class="img-caption" data-id="rcap-20">Alamat identitas (Home Address) dipisah dari alamat lokasi sementara (Care-of Address).</p>
                     </div>
                 </div>
-                <aside class="notes">Bagian 2/2: Kunci Layer-3 Mobility adalah memisahkan Permanent Identity Address dan
-                    Care-of Address (CoA) yang dilacak Home Agent.</aside>
+                <aside class="notes">Gunakan perbandingan singkat agar mudah dipahami: Home Address seperti alamat tetap di KTP, Care-of Address seperti alamat penginapan sementara, dan Home Agent seperti orang rumah yang meneruskan kiriman ke alamat sementara itu.</aside>
             </section>
 
             <!-- SLIDE 21 -->
             <section data-topic="Routing Mobilitas: Indirect vs Direct">
-                <h3>Konsep Routing Mobilitas: Indirect vs Direct Routing</h3>
+                <h3>2 Cara Kirim Paket: Indirect vs Direct Routing</h3>
                 <div class="layout-text-img">
                     <div class="card card-compact text-left">
-                        <p style="font-weight:700; color:#1e40af; margin:0 0 4px 0;">1. Indirect Routing (Via Home
-                            Gateway)</p>
+                        <p style="font-weight:700; color:#1e40af; margin:0 0 4px 0;">1. Indirect Routing (Lewat Jaringan Asal)</p>
                         <ul style="margin-bottom:8px;">
-                            <li><em>Correspondent</em> selalu mengirim paket ke <strong>Permanent Home IP</strong> tanpa
-                                perlu tahu perangkat sedang roaming.</li>
-                            <li>Home Gateway mencegat paket, <strong>membungkusnya dalam Tunnel</strong> menuju Visited
-                                Network (CoA), lalu Visited GW menyerahkan ke mobile.</li>
-                            <li><strong>Kelemahan:</strong> Menimbulkan <em>Triangle Routing Problem</em> (jalur memutar
-                                jauh meski Correspondent dekat Visited Network).</li>
+                            <li>Pengirim (<em>Correspondent</em>) tetap mengirim ke <strong>Home Address</strong> tanpa perlu tahu perangkat sedang berpindah.</li>
+                            <li>Home Agent menangkap paket, <strong>membungkusnya dalam Tunnel</strong> lalu meneruskannya ke <strong>CoA</strong> di Visited Network.</li>
+                            <li><strong>Kekurangan:</strong> Memicu <strong>Triangle Routing</strong> (jalur memutar ke jaringan asal dulu walau pengirim berada dekat dengan Visited Network).</li>
                         </ul>
-                        <p style="font-weight:700; color:#166534; margin:0 0 4px 0;">2. Direct Routing (Optimal Path)
+                        <p style="font-weight:700; color:#166534; margin:0 0 4px 0;">2. Direct Routing (Langsung ke Lokasi Baru)
                         </p>
-                        <ul>
-                            <li><em>Correspondent Agent</em> bertanya dulu ke HSS/Home Network: <em>"Di mana CoA mobile
-                                    sekarang?"</em> lalu menembak paket langsung ke Visited Network.</li>
-                            <li>Mengatasi <em>Triangle Routing</em>, namun kompleks saat mobilitas antar-sel sangat
-                                cepat.</li>
+                        <ul style="margin-bottom:0;">
+                            <li>Pengirim bertanya dulu ke Home Network untuk mendapatkan CoA terbaru, lalu mengirim paket langsung ke Visited Network.</li>
+                            <li>Menghindari jalur memutar, namun lebih rumit saat perangkat berpindah-pindah sangat cepat.</li>
                         </ul>
                     </div>
                     <div>
                         <img src="images/week14/mobility_indirect_direct_mobileip.svg" class="slide-img"
                             alt="Indirect Routing Mobile IP Tunneling vs Direct Routing">
-                        <p class="img-caption">Komparasi Alur Paket Indirect Routing (Tunneling &amp; Triangle Routing)
-                            vs Direct Routing</p>
+                        <p class="img-caption">Perbandingan Alur Paket: Indirect Routing (Triangle Routing) vs Direct Routing</p>
                     </div>
                 </div>
-                <aside class="notes">Bandingkan Indirect Routing (sederhana &amp; transparan bagi Correspondent tanpa
-                    perubahan protokol TCP/IP lawan) vs Direct Routing (bebas Triangle Routing tapi membutuhkan
-                    mekanisme lookup lokasi terbaru).</aside>
+                <aside class="notes">Tunjukkan segitiga pada gambar kiri: jika pengirim dan penerima sama-sama sedang di Jakarta tetapi Home Network-nya di Lampung, paket tetap mampir ke Lampung dulu sebelum balik ke Jakarta.</aside>
             </section>
 
             <!-- SLIDE 22 -->
             <section data-topic="Arsitektur Mobile IP (RFC 5944)">
-                <h4>Arsitektur Resmi Mobile IP (IETF RFC 5944)</h4>
+                <h4>Cara Kerja Mobile IP (IETF RFC 5944)</h4>
                 <div class="layout-2col">
                     <div class="card card-compact text-left">
                         <p style="font-weight:700; color:#1565c0; margin:0 0 6px 0;"><i
-                                class="bi bi-hdd-network-fill"></i> Implementasi Entitas Mobile IP (IPv4/IPv6)</p>
+                                class="bi bi-hdd-network-fill"></i> 3 Peran Utama di Mobile IP</p>
                         <ul>
-                            <li><strong>Mobile Node (MN):</strong> Perangkat bergerak dengan satu alamat permanen tetap
-                                (<em>Home Address</em>).</li>
-                            <li><strong>Home Agent (HA):</strong> Router rumah yang memelihara tabel ikatan
-                                <code>Home Addr &harr; CoA</code> serta menjalankan <strong>IP-in-IP
-                                    Encapsulation</strong>.
+                            <li><strong>Mobile Node (MN):</strong> Perangkat bergerak dengan satu alamat tetap (<em>Home Address</em>).</li>
+                            <li><strong>Home Agent (HA):</strong> Router di jaringan asal yang mencatat pasangan <code>Home Addr &harr; CoA</code> dan membungkus paket (<strong>IP-in-IP Encapsulation</strong>).
                             </li>
-                            <li><strong>Foreign Agent (FA):</strong> Router jaringan tamu yang menyiarkan CoA dan
-                                membuka kapsul tunnel untuk MN.</li>
+                            <li><strong>Foreign Agent (FA):</strong> Router di jaringan tamu yang memberi alamat CoA dan membuka bungkus paket untuk MN.</li>
                         </ul>
                         <div class="info-box" style="margin-top:6px;">
-                            <em>Mobile IPv6:</em> Mobile Node memperoleh <em>Colocated CoA</em> langsung lewat
-                            DHCPv6/SLAAC sehingga tidak butuh Foreign Agent terpisah.
+                            <em>Mobile IPv6:</em> Perangkat langsung memperoleh <em>Colocated CoA</em> via DHCPv6/SLAAC, sehingga tidak memerlukan Foreign Agent terpisah.
                         </div>
                     </div>
                     <div class="card card-compact text-left">
                         <p style="font-weight:700; color:#1b5e20; margin:0 0 6px 0;"><i class="bi bi-arrow-repeat"></i>
-                            3 Fase Siklus Operasional Mobile IP</p>
+                            3 Langkah Kerja Mobile IP</p>
                         <div class="info-box" style="margin-top:4px;">
-                            <strong>Fase 1: Agent Discovery</strong><br>
-                            FA menyiarkan iklan agen (ICMP Router Advertisement) berisi alamat CoA; MN mendeteksi
-                            perpindahan jaringan.
+                            <strong>1. Agent Discovery</strong><br>
+                            FA menyiarkan pesan ICMP berisi alamat CoA sehingga MN mengetahui telah masuk ke jaringan baru.
                         </div>
                         <div class="info-box-warn" style="margin-top:6px;">
-                            <strong>Fase 2: Registration (UDP Port 434)</strong><br>
-                            MN mengirim <em>Registration Request</em> lewat FA ke HA agar tabel
-                            <code>Home Address &rarr; CoA</code> diperbarui.
+                            <strong>2. Registration (UDP Port 434)</strong><br>
+                            MN mendaftarkan CoA baru lewat FA ke HA agar tabel <code>Home Address &rarr; CoA</code> diperbarui.
                         </div>
                         <div class="info-box-green" style="margin-top:6px;">
-                            <strong>Fase 3: Indirect Routing &amp; Tunneling</strong><br>
-                            HA membungkus paket untuk Home Address memakai header IP tujuan CoA, lalu FA mengekstraknya
-                            ke MN.
+                            <strong>3. Indirect Routing &amp; Tunneling</strong><br>
+                            HA membungkus paket tujuan Home Address dengan header IP baru menuju CoA, lalu FA membukanya untuk MN.
                         </div>
                     </div>
                 </div>
-                <aside class="notes">Rincikan protokol resmi IETF RFC 5944: Agent Discovery via ICMP, Registration via
-                    UDP 434, dan IP-in-IP Encapsulation oleh Home Agent.</aside>
+                <aside class="notes">Ringkas 3 tahap RFC 5944: 1) Kenali jaringan tamu lewat iklan ICMP, 2) Daftarkan CoA ke Home Agent lewat UDP 434, 3) Paket dibungkus ulang (IP-in-IP) dari HA ke FA lalu diserahkan ke MN.</aside>
             </section>
 
             <!-- SLIDE 23 -->
             <!-- SLIDE 23 (1/2) -->
             <section data-auto-animate data-auto-animate-id="pair23"
                 data-topic="4G LTE Control Plane &amp; GTP Tunnel (1/2)">
-                <h4>Mobilitas 4G LTE (1/2): Control &amp; GTP Tunnel</h4>
+                <h4>Mobilitas 4G LTE (1/2): Jalur Kontrol &amp; GTP Tunnel</h4>
                 <div class="layout-text-img">
                     <div class="card card-compact text-left" data-id="left-23-1">
                         <p style="font-weight:700; color:#1565c0; margin:0 0 6px 0;"><i class="bi bi-layers-fill"></i>
-                            Control Plane &amp; GTP Data-Plane Tunnel</p>
+                            Penerapan Nyata Mobile IP di 4G LTE</p>
                         <ul>
-                            <li><strong>Control Plane:</strong> UE berbicara ke <strong>MME</strong> lokal via eNode-B;
-                                MME memverifikasi profil &amp; kunci otentikasi ke <strong>HSS</strong> via IMSI.</li>
-                            <li><strong>Data Plane (GTP Tunneling):</strong> Menggunakan <strong>GPRS Tunneling Protocol
-                                    (GTP)</strong> di atas UDP/IP pada dua segmen:
+                            <li><strong>Jalur Kontrol (<em>Control Plane</em>):</strong> HP melapor ke <strong>MME</strong> lewat menara; MME memverifikasi kartu SIM (IMSI) ke database <strong>HSS</strong>.</li>
+                            <li><strong>Jalur Data (<em>GTP Tunneling</em>):</strong> Paket data dibungkus dalam terowongan <strong>GTP</strong> (di atas UDP/IP) pada dua segmen:
                                 <ul style="margin-top:4px; margin-bottom:4px;">
-                                    <li><strong>S-GW &harr; Home P-GW:</strong> Implementasi nyata <em>Indirect
-                                            Routing</em> saat roaming antar-daerah.</li>
-                                    <li><strong>S-GW &harr; Base Station:</strong> Saat UE pindah menara, S-GW memindah
-                                        ujung tunnel GTP tanpa memutus aliran TCP!</li>
+                                    <li><strong>S-GW &harr; Home P-GW:</strong> Penerapan nyata <em>Indirect Routing</em> saat roaming antar-wilayah.</li>
+                                    <li><strong>S-GW &harr; Menara (eNode-B):</strong> Saat HP berpindah menara, S-GW memindahkan ujung terowongan tanpa mengganti IP HP.</li>
                                 </ul>
                             </li>
                         </ul>
@@ -1907,38 +1812,33 @@
                             <div class="rpanel-spotlight sp-blue" data-id="rspot-23"
                                 style="left: 17%; top: 17%; width: 66%; height: 47%;"></div>
                         </div>
-                        <p class="img-caption" data-id="rcap-23">MME/HSS menangani pensinyalan kontrol sementara
-                            S-GW/P-GW memelihara terowongan data GTP.</p>
+                        <p class="img-caption" data-id="rcap-23">MME/HSS mengurus otentikasi dan lokasi; S-GW/P-GW mengalirkan paket lewat terowongan GTP.</p>
                     </div>
                 </div>
-                <aside class="notes">Bagian 1/2: Tunjukkan bagaimana Mobile IP diimplementasikan di dunia nyata oleh
-                    4G/5G via terowongan GTP UDP/IP.</aside>
+                <aside class="notes">Tunjukkan keterkaitan langsung dengan slide sebelumnya: konsep tunneling pada Mobile IP diterapkan di jaringan seluler 4G LTE melalui protokol GTP.</aside>
             </section>
 
             <!-- SLIDE 23 (2/2) -->
             <section data-auto-animate data-auto-animate-id="pair23" data-topic="Proses Handoff 4G LTE (2/2)">
-                <h4>Mobilitas 4G LTE (2/2): Proses Handoff Menara</h4>
+                <h4>Mobilitas 4G LTE (2/2): Proses Pindah Menara (Handoff)</h4>
                 <div class="layout-text-img">
                     <div class="card card-compact text-left" data-id="left-23-2">
                         <p style="font-weight:700; color:#c2185b; margin:0 0 6px 0;"><i
-                                class="bi bi-arrow-left-right"></i> Proses Handoff Antar-Menara (eNode-B)</p>
+                                class="bi bi-arrow-left-right"></i> 4 Langkah Pindah Menara (eNode-B)</p>
                         <ol>
-                            <li><strong>Source BS</strong> mendeteksi sinyal UE melemah &rarr; memilih <strong>Target
-                                    BS</strong> terkuat.</li>
-                            <li>Source BS mengirim <em>Handover Request</em> dan meneruskan paket tertunda ke Target BS.
+                            <li><strong>Menara Lama (Source BS)</strong> mendeteksi sinyal HP melemah lalu memilih <strong>Menara Baru (Target BS)</strong> yang lebih kuat.</li>
+                            <li>Menara Lama mengirim <em>Handover Request</em> dan meneruskan sisa paket ke Menara Baru.
                             </li>
-                            <li>UE memutus link radio lama dan tersinkronisasi ke Target BS.</li>
-                            <li>Target BS memberi tahu <strong>MME / S-GW</strong> untuk memindahkan rute tunnel GTP ke
-                                menara baru (tanpa ganti IP UE!).</li>
+                            <li>HP melepas koneksi radio lama lalu tersinkronisasi ke Menara Baru.</li>
+                            <li>Menara Baru melapor ke <strong>MME / S-GW</strong> agar ujung terowongan GTP dipindahkan ke menara baru tanpa mengubah IP HP.</li>
                         </ol>
                         <div class="info-box-green" style="margin-top:6px;">
-                            <strong>Keunggulan Seluler:</strong> Handoff berlangsung mulus hanya dalam puluhan milidetik
-                            meski pengguna melaju di tol 100+ km/jam!
+                            Perpindahan menara selesai dalam puluhan milidetik, sehingga panggilan video saat berkendara 100 km/jam tetap berjalan lancar.
                         </div>
                     </div>
                     <div class="img-col rpanel-stage" data-id="rpanel-23">
                         <div class="rpanel-badge rpanel-badge-red" data-id="rbadge-23">
-                            <span class="rpanel-dot"></span> Fokus 2/2: Handoff Source &rarr; Target BS
+                            <span class="rpanel-dot"></span> Fokus 2/2: Pindah Source &rarr; Target BS
                         </div>
                         <div class="rpanel-frame" data-id="rframe-23">
                             <img src="images/week14/lte_handoff_gtp_tunnel.jpg" class="slide-img" data-id="rimg-23"
@@ -1946,115 +1846,86 @@
                             <div class="rpanel-spotlight sp-red" data-id="rspot-23"
                                 style="left: 10%; top: 48%; width: 81%; height: 47%;"></div>
                         </div>
-                        <p class="img-caption" data-id="rcap-23">Ujung tunnel GTP berpindah mulus ke Target BS dalam
-                            puluhan milidetik tanpa mengganti IP UE.</p>
+                        <p class="img-caption" data-id="rcap-23">Ujung terowongan GTP dipindahkan ke menara baru dalam puluhan milidetik tanpa ganti IP HP.</p>
                     </div>
                 </div>
-                <aside class="notes">Bagian 2/2: Jelaskan 4 langkah handoff eNode-B dari Source BS ke Target BS saat
-                    pengguna melaju di jalan tol.</aside>
+                <aside class="notes">Jelaskan bahwa menara lama sudah berkoordinasi dan menyiapkan menara baru sebelum HP benar-benar pindah, sehingga tidak ada jeda putus yang terasa.</aside>
             </section>
 
             <!-- ━━━━━━━━━━━━━━ BAGIAN 5 ━━━━━━━━━━━━━━ -->
             <section class="section-slide" data-topic="Bagian 5: Desain Radio, Konfigurasi AP &amp; Simulasi">
                 <div class="section-part-label">Bagian 5</div>
-                <h2>5. Desain Radio, Konfigurasi AP &amp; Simulasi</h2>
-                <p class="text-small" style="color: #64748b; margin-top: 10px;">Perencanaan Multi-AP (CCI/ACI/5 GHz),
-                    Parameter &amp; Panduan Setup AP Lab, 2 Simulasi Auto-Step &amp; Tugas</p>
-                <aside class="notes">Bagian terakhir memberikan bekal praktis lengkap bagi mahasiswa untuk merancang
-                    penempatan beberapa Access Point, mengonfigurasi AP langkah demi langkah, serta mempraktikkannya via
-                    2 simulator interaktif.</aside>
+                <h2>5. Desain Radio, Setting AP &amp; Simulasi</h2>
+                <p class="text-small" style="color: #64748b; margin-top: 10px;">Atur Banyak AP (CCI/ACI/5 GHz), Panduan Setting AP Lab, 2 Simulasi Interaktif, &amp; Tugas</p>
+                <aside class="notes">Bagian 5 fokus pada praktik lapangan: merancang penempatan beberapa AP, panduan setting AP di Packet Tracer, dua simulasi, dan tugas praktikum.</aside>
             </section>
 
             <!-- SLIDE 25 (NEW: Multi-AP Radio Planning CCI vs ACI, 5 GHz & Roaming Overlap) -->
             <section data-topic="Desain Radio Multi-AP (CCI vs ACI &amp; 5 GHz)">
-                <h3>Desain Radio Multi-AP: CCI vs ACI, 5 GHz &amp; Overlap</h3>
+                <h3>Tips Pasang Banyak AP: CCI vs ACI, 5 GHz &amp; Overlap</h3>
                 <div class="layout-text-img">
                     <div class="card card-compact text-left">
                         <ul>
-                            <li><strong>CCI vs ACI:</strong> Dua AP berbagi kanal <em>sama</em> (misal sama-sama Kanal 1
-                                = <strong>CCI</strong>) masih saling menghormati via CSMA/CA. Kanal <em>berdempetan</em>
-                                (Kanal 1 vs 3 = <strong>ACI</strong>) bertabrakan tanpa terbaca!</li>
-                            <li><strong>Spektrum 5 GHz (Wi-Fi 5/6):</strong> Jauh lebih lega dengan banyak kanal 20 MHz
-                                bebas tumpang tindih (<strong>UNII-1 Ch 36–48</strong> &amp; <strong>UNII-3 Ch
-                                    149–161</strong>; kanal <strong>DFS Ch 52–144</strong> wajib menghindar radar).</li>
-                            <li><strong>Overlap 15–20% &amp; Sticky Client:</strong> Jaga batas overlap sel di sekitar
-                                <code>-67 dBm</code> dan jangan menyetel <em>TX Power 100%</em> agar HP mau pindah ke AP
-                                terdekat!
+                            <li><strong>CCI vs ACI:</strong> Dua AP di kanal <em>sama</em> (misal sama-sama Kanal 1 = <strong>CCI</strong>) masih bergantian lewat CSMA/CA. Kanal <em>berdempetan</em> (Kanal 1 vs 3 = <strong>ACI</strong>) langsung bertabrakan karena tidak saling mengenali.</li>
+                            <li><strong>Pita 5 GHz (Wi-Fi 5/6):</strong> Menyediakan jauh lebih banyak kanal 20 MHz tanpa tumpang tindih (<strong>UNII-1 Ch 36–48</strong> &amp; <strong>UNII-3 Ch 149–161</strong>; kanal <strong>DFS Ch 52–144</strong> wajib menghindari radar).</li>
+                            <li><strong>Overlap 15–20% &amp; Sticky Client:</strong> Jaga batas pertemuan 2 AP di sekitar <code>-67 dBm</code> dan hindari menyetel <em>TX Power 100%</em> agar HP mau berpindah ke AP terdekat.
                             </li>
                         </ul>
                     </div>
                     <div>
                         <img src="images/week14/wifi_multi_ap_planning.svg" class="slide-img"
                             alt="Desain Sel Multi-AP Kampus CCI vs ACI dan Spektrum 5 GHz">
-                        <p class="img-caption">Pola Sel Multi-AP Kampus, Perbandingan CCI vs ACI, &amp; Kanal 5 GHz</p>
+                        <p class="img-caption">Pola Pemasangan Multi-AP, Beda CCI vs ACI, &amp; Daftar Kanal 5 GHz</p>
                     </div>
                 </div>
-                <aside class="notes">Jelaskan masalah paling umum saat admin baru memasang Wi-Fi di gedung bertingkat:
-                    menyetel TX Power ke 100% Max menyebabkan "sticky client" (HP tetap menempel ke AP lantai 1 yang
-                    lemah daripada pindah ke AP lantai 2).</aside>
+                <aside class="notes">Jelaskan kasus Sticky Client di gedung bertingkat: jika AP lantai 1 disetel daya 100%, HP yang sudah naik ke lantai 2 tetap bertahan di AP lantai 1 yang lemah dan enggan pindah ke AP lantai 2.</aside>
             </section>
 
             <!-- SLIDE 26 -->
             <section data-topic="Arsitektur Integrasi AP &amp; 4 Parameter Kritis">
-                <h4>Arsitektur Integrasi AP &amp; 4 Parameter Kritis</h4>
+                <h4>4 Pengaturan Wajib Saat Memasang Access Point</h4>
                 <div class="layout-text-img">
                     <div class="card card-compact text-left">
-                        <p style="font-weight:700; color:#1565c0; margin:0 0 4px 0;">4 Parameter Wajib Saat
-                            Mengonfigurasi AP:</p>
+                        <p style="font-weight:700; color:#1565c0; margin:0 0 4px 0;">4 Hal Utama Saat Setting AP:</p>
                         <ol>
-                            <li><strong>Mode Operasi (Bridge vs NAT Router):</strong> Di jaringan kampus/perusahaan
-                                dengan router inti, pakai <em>AP / Bridge Mode</em> agar klien mendapat IP langsung dari
-                                DHCP Router pusat (hindari <em>Double-NAT</em>).</li>
-                            <li><strong>Radio, Kanal &amp; Daya Pancar:</strong> Setel 2.4 GHz pada kanal tetap
-                                <strong>1, 6, atau 11</strong> (20 MHz) dan sesuaikan TX Power per ruangan.
+                            <li><strong>Mode AP / Bridge (Bukan NAT Router):</strong> Jika kantor atau kampus sudah punya Router utama, pakai <em>Bridge Mode</em> agar IP dibagikan langsung dari Router pusat (hindari <em>Double-NAT</em>).</li>
+                            <li><strong>Kanal &amp; Daya Pancar:</strong> Di pita 2.4 GHz, kunci di kanal <strong>1, 6, atau 11</strong> (lebar 20 MHz) dan sesuaikan TX Power dengan luas ruangan.
                             </li>
-                            <li><strong>Keamanan Enkripsi:</strong> Pilih <strong>WPA2-PSK (AES)</strong> /
-                                <strong>WPA3-SAE</strong> untuk SOHO, atau <strong>802.1X + RADIUS</strong> di kampus.
+                            <li><strong>Keamanan Wi-Fi:</strong> Gunakan <strong>WPA2-PSK (AES)</strong> / <strong>WPA3-SAE</strong> di rumah atau lab, dan <strong>802.1X + RADIUS</strong> di kampus.
                             </li>
-                            <li><strong>Segmentasi VLAN per SSID:</strong> Petakan tiap SSID ke VLAN terpisah via Trunk
-                                Switch + aktifkan <strong>Client Isolation</strong> di SSID tamu.</li>
+                            <li><strong>Pisah VLAN Tiap SSID:</strong> Petakan SSID Dosen dan Mahasiswa ke VLAN berbeda lewat port Trunk Switch, lalu aktifkan <strong>Client Isolation</strong> pada Wi-Fi tamu.</li>
                         </ol>
                     </div>
                     <div>
                         <img src="images/week14/wireless_ap_configuration.svg" class="slide-img"
                             alt="Arsitektur Konfigurasi Wireless Access Point Kampus dan SOHO">
-                        <p class="img-caption">Topologi Integrasi PoE Switch, Trunk VLAN, RADIUS, &amp; 4 Parameter
-                            Konfigurasi AP</p>
+                        <p class="img-caption">Integrasi AP di Kampus: PoE Switch, Trunk VLAN, RADIUS, &amp; 4 Pengaturan Utama</p>
                     </div>
                 </div>
-                <aside class="notes">Diagram ini menjadi acuan arsitektur saat AP terhubung ke PoE Switch dengan port
-                    802.1Q Trunk yang memisahkan SSID Dosen (VLAN 10) dan Mahasiswa (VLAN 20).</aside>
+                <aside class="notes">Tunjukkan gambar di kanan: satu AP fisik di kampus bisa memancarkan dua SSID berbeda (Dosen VLAN 10 dan Mahasiswa VLAN 20) melalui satu kabel Trunk ke Switch.</aside>
             </section>
 
             <!-- SLIDE 27 (NEW: Step-by-Step Lab AP Config & Troubleshooting) -->
             <!-- SLIDE 27 (1/2) -->
             <section data-auto-animate data-auto-animate-id="pair27" data-topic="Setup AP Lab: Alur Benar (1/2)">
-                <h3>Langkah Konfigurasi AP Lab (1/2): Setup Benar</h3>
+                <h3>Panduan Setting AP di Lab (1/2): Langkah Benar</h3>
                 <div class="layout-text-img">
                     <div class="card card-compact text-left" style="padding:0; overflow:hidden;" data-id="left-27-1">
-                        <div class="sec-bar sec-bar-green"><i class="bi bi-wrench-adjustable-circle-fill"></i> Alur
-                            Konfigurasi AP di Lab / Packet Tracer</div>
+                        <div class="sec-bar sec-bar-green"><i class="bi bi-wrench-adjustable-circle-fill"></i> Urutan Setting AP di Lab / Packet Tracer</div>
                         <div class="sec-body">
                             <ol style="margin-bottom:6px;">
-                                <li><strong>IP Manajemen Statis AP:</strong> Beri IP manajemen di subnet LAN (misal
-                                    <code>192.168.10.2/24</code> agar tidak bentrok dengan gateway router
-                                    <code>.1</code>).
+                                <li><strong>Beri IP Statis untuk AP:</strong> Pasang IP manajemen di subnet yang sama (misal <code>192.168.10.2/24</code> agar tidak bentrok dengan Router <code>.1</code>).
                                 </li>
-                                <li><strong>Matikan DHCP Internal AP:</strong> Jika memakai Wireless Router sebagai AP
-                                    murni, colok kabel uplink ke <strong>port LAN</strong> (bukan WAN!) dan set DHCP AP
-                                    = <code>Disabled</code>.</li>
-                                <li><strong>Setel Radio &amp; Enkripsi:</strong> Beri SSID sama untuk ESS roaming (atau
-                                    SSID terpisah sesuai soal lab), kunci kanal <code>AP-A = Ch 1</code>,
-                                    <code>AP-B = Ch 6</code>, &amp; <code>WPA2-PSK AES</code>.
+                                <li><strong>Matikan DHCP di AP:</strong> Jika memakai Wireless Router sebagai AP murni, colok kabel uplink ke <strong>port LAN</strong> (bukan WAN) dan matikan DHCP internal AP (<code>Disabled</code>).</li>
+                                <li><strong>Atur SSID, Kanal &amp; Enkripsi:</strong> Kunci kanal agar tidak tumpang tindih (<code>AP-A = Ch 1</code>, <code>AP-B = Ch 6</code>) dan aktifkan <code>WPA2-PSK AES</code>.
                                 </li>
-                                <li><strong>Verifikasi Handoff &amp; Ping:</strong> Klien terima IP dari DHCP Router
-                                    pusat, lalu uji geser klien dari AP-A ke AP-B sambil cek ping gateway.</li>
+                                <li><strong>Uji Koneksi &amp; Pindah AP:</strong> Pastikan klien menerima IP otomatis dari Router pusat, lalu geser klien dari AP-A ke AP-B sambil cek <code>ping</code> gateway.</li>
                             </ol>
                         </div>
                     </div>
                     <div class="img-col rpanel-stage" data-id="rpanel-27">
                         <div class="rpanel-badge rpanel-badge-green" data-id="rbadge-27">
-                            <span class="rpanel-dot"></span> Fokus 1/2: Port LAN (Bridge Mode)
+                            <span class="rpanel-dot"></span> Fokus 1/2: Colok Port LAN (Bridge Mode)
                         </div>
                         <div class="rpanel-frame" data-id="rframe-27">
                             <img src="images/week14/ap_lab_wan_vs_lan_setup.jpg" class="slide-img rpanel-img-enter"
@@ -2063,31 +1934,24 @@
                             <div class="rpanel-spotlight sp-green" data-id="rspot-27"
                                 style="left: 4%; top: 16%; width: 45%; height: 79%;"></div>
                         </div>
-                        <p class="img-caption" data-id="rcap-27">Gunakan Port LAN + matikan DHCP internal agar Wireless
-                            Router bertindak sebagai AP Bridge murni.</p>
+                        <p class="img-caption" data-id="rcap-27">Colok kabel ke Port LAN dan matikan DHCP AP supaya Wireless Router bekerja sebagai AP murni.</p>
                     </div>
                 </div>
-                <aside class="notes">Bagian 1/2: Panduan langsung untuk mengerjakan Tugas Praktikum nomor 2 dan 3 di
-                    Cisco Packet Tracer atau perangkat AP fisik.</aside>
+                <aside class="notes">Slide ini menjadi panduan langkah demi langkah untuk mengerjakan Tugas Praktikum nomor 2 dan 3 di Cisco Packet Tracer.</aside>
             </section>
 
             <!-- SLIDE 27 (2/2) -->
             <section data-auto-animate data-auto-animate-id="pair27" data-topic="Kesalahan Umum Setup AP Lab (2/2)">
-                <h3>Konfigurasi AP Lab (2/2): 4 Kesalahan Umum</h3>
+                <h3>Setting AP di Lab (2/2): 4 Kesalahan yang Sering Terjadi</h3>
                 <div class="layout-text-img">
                     <div class="card card-compact text-left" style="padding:0; overflow:hidden;" data-id="left-27-2">
-                        <div class="sec-bar sec-bar-red"><i class="bi bi-bug-fill"></i> 4 Kesalahan Umum di Lapangan /
-                            Lab</div>
+                        <div class="sec-bar sec-bar-red"><i class="bi bi-bug-fill"></i> 4 Kesalahan Klasik di Lapangan / Lab</div>
                         <div class="sec-body">
                             <ul>
-                                <li><strong>Double-NAT Akibat Port WAN:</strong> Colok ke port WAN membuat klien berada
-                                    di subnet NAT ganda dan tidak bisa mengakses printer/server lokal kampus!</li>
-                                <li><strong>Channel Width 40 MHz di 2.4 GHz:</strong> Memakan hampir seluruh spektrum
-                                    2.4 GHz sehingga memicu ACI parah ke AP tetangga.</li>
-                                <li><strong>Channel = Auto di Multi-AP:</strong> AP sering memilih kanal berdempetan
-                                    seperti Ch 2 atau Ch 4 secara otomatis.</li>
-                                <li><strong>Lupa Client Isolation di Guest Wi-Fi:</strong> Tamu bisa menjalankan ARP
-                                    spoofing/port scan terhadap sesama pengguna publik.</li>
+                                <li><strong>Salah Colok ke Port WAN (Double-NAT):</strong> Klien masuk ke subnet terpisah sehingga tidak dapat mengakses printer atau server lokal kampus.</li>
+                                <li><strong>Lebar Kanal 40 MHz di 2.4 GHz:</strong> Memakan hampir seluruh pita 2.4 GHz dan memicu tabrakan (ACI) dengan AP di sekitar.</li>
+                                <li><strong>Kanal Dibiarkan "Auto":</strong> AP sering memilih kanal berdempetan seperti Ch 2 atau Ch 4 secara otomatis.</li>
+                                <li><strong>Lupa <em>Client Isolation</em> di Wi-Fi Tamu:</strong> Pengguna lain di jaringan tamu dapat memindai atau menyerang perangkat sesama pengguna.</li>
                             </ul>
                         </div>
                     </div>
@@ -2101,12 +1965,10 @@
                             <div class="rpanel-spotlight sp-red" data-id="rspot-27"
                                 style="left: 51%; top: 16%; width: 45%; height: 79%;"></div>
                         </div>
-                        <p class="img-caption" data-id="rcap-27">Salah mencolok uplink ke Port WAN memecah subnet
-                            (Double-NAT) dan memblokir akses LAN lokal.</p>
+                        <p class="img-caption" data-id="rcap-27">Mencolok uplink ke Port WAN memecah subnet (Double-NAT) dan memblokir akses LAN lokal.</p>
                     </div>
                 </div>
-                <aside class="notes">Bagian 2/2: Soroti 4 kesalahan klasik admin lab/SOHO: Port WAN Double-NAT, lebar 40
-                    MHz di 2.4 GHz, Auto channel, dan lupa Client Isolation.</aside>
+                <aside class="notes">Ingatkan kesalahan pertama (salah colok Port WAN) karena paling sering terjadi saat mahasiswa memasang router Wi-Fi tambahan di kos atau di Packet Tracer.</aside>
             </section>
 
             <!-- SLIDE 28: SIMULASI INTERAKTIF (1/2) WI-FI CSMA/CA -->
@@ -2135,22 +1997,19 @@
                                 <span><i class="bi bi-laptop"></i> Pengirim (Node A &amp; Hidden Node C)</span>
                                 <span id="wifi-tx-status" class="sim-tag-req">IDLE</span>
                             </div>
-                            <div id="wifi-tx-log">Aktifkan/matikan <strong>RTS / CTS</strong>, lalu klik <strong>Kirim
-                                    Data (A &amp; C)</strong> untuk jalankan urutan frame otomatis...</div>
+                            <div id="wifi-tx-log">Centang atau hapus centang <strong>RTS / CTS</strong>, lalu klik <strong>Kirim
+                                    Data (A &amp; C)</strong> untuk melihat alur frame otomatis...</div>
                         </div>
                         <div class="sim-pane">
                             <div class="sim-pane-title">
-                                <span><i class="bi bi-router"></i> Access Point (Node B &mdash; Medium Udara)</span>
+                                <span><i class="bi bi-router"></i> Access Point (Node B, Medium Udara)</span>
                                 <span id="wifi-ap-status" class="sim-tag-res">LISTENING</span>
                             </div>
-                            <div id="wifi-ap-log">Access Point memantau kanal 6 (2.437 GHz). Menunggu transmisi frame
-                                802.11...</div>
+                            <div id="wifi-ap-log">Access Point memantau kanal 6 (2.437 GHz). Menunggu paket Wi-Fi...</div>
                         </div>
                     </div>
                 </div>
-                <aside class="notes">Jalankan terlebih dahulu dengan RTS/CTS OFF agar mahasiswa menyaksikan tabrakan
-                    serempak Node A dan C di AP (CRC Error + CW x 2), kemudian aktifkan RTS/CTS untuk menunjukkan efek
-                    NAV Defer pada Node C.</aside>
+                <aside class="notes">Jalankan terlebih dulu dengan RTS/CTS dimatikan agar terlihat tabrakan A dan C di AP. Setelah itu centang RTS/CTS untuk menunjukkan Node C menahan transmisi selama timer NAV.</aside>
             </section>
 
             <!-- SLIDE 29: SIMULASI INTERAKTIF (2/2) MOBILE IP ROUTING -->
@@ -2182,33 +2041,31 @@
                                     (128.119.40.186)</span>
                                 <span id="mip-ha-status" class="sim-tag-dns">READY</span>
                             </div>
-                            <div id="mip-ha-log">Mobile Node roaming di Visited Network (CoA: <code>79.129.13.2</code>).
-                                Pilih mode routing lalu klik Kirim...</div>
+                            <div id="mip-ha-log">HP sedang roaming di Visited Network (CoA: <code>79.129.13.2</code>).
+                                Pilih mode lalu klik Kirim...</div>
                         </div>
                         <div class="sim-pane">
                             <div class="sim-pane-title">
                                 <span><i class="bi bi-phone"></i> Foreign Agent / Visited GW &amp; Mobile Node</span>
                                 <span id="mip-fa-status" class="sim-tag-req">STANDBY</span>
                             </div>
-                            <div id="mip-fa-log">Tabel ikatan terdaftar di Home Agent:
+                            <div id="mip-fa-log">Catatan lokasi di Home Agent:
                                 <code>128.119.40.186 &harr; 79.129.13.2</code>
                             </div>
                         </div>
                     </div>
                 </div>
-                <aside class="notes">Demonstrasikan beda latensi dan alur paket antara Indirect Routing (IP-in-IP
-                    Tunneling lewat Home Agent + Triangle Routing) dibanding Direct Routing (lookup CoA ke HSS lalu
-                    langsung kirim ke Visited Network).</aside>
+                <aside class="notes">Bandingkan langsung Indirect Routing (paket lewat Home Agent dan dibungkus IP-in-IP) dengan Direct Routing (mencari CoA dulu lalu mengirim langsung ke jaringan tamu).</aside>
             </section>
 
             <!-- SLIDE 30: RANGKUMAN -->
             <section data-topic="Rangkuman Pertemuan 14">
-                <h3>Rangkuman Komparasi Teknologi Jaringan Nirkabel</h3>
+                <h3>Rangkuman Perbandingan Teknologi Nirkabel</h3>
                 <div class="card card-compact text-left" style="padding: 12px 16px;">
                     <table class="std-table">
                         <thead>
                             <tr>
-                                <th>Aspek Evaluasi</th>
+                                <th>Aspek</th>
                                 <th>Bluetooth (802.15.1 / BLE)</th>
                                 <th>Wi-Fi (IEEE 802.11)</th>
                                 <th>4G LTE Seluler</th>
@@ -2217,51 +2074,47 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td><strong>Skala &amp; Jangkauan</strong></td>
+                                <td><strong>Jarak Jangkauan</strong></td>
                                 <td>PAN (&lt; 10 m)</td>
                                 <td>LAN (30 – 70 m indoor)</td>
                                 <td>WAN (4 – 15 km makro)</td>
-                                <td>Pico (10–100 m) / Makro km</td>
+                                <td>Mikro (10–100 m) / Makro km</td>
                             </tr>
                             <tr>
-                                <td><strong>Protokol Akses / Mux</strong></td>
-                                <td>Polling Master + FHSS</td>
+                                <td><strong>Aturan Akses</strong></td>
+                                <td>Giliran Master + FHSS</td>
                                 <td>CSMA/CA (+ RTS/CTS)</td>
-                                <td>OFDM (FDM + TDM)</td>
+                                <td>OFDM (Frekuensi + Waktu)</td>
                                 <td>OFDM Fleksibel + Beamforming</td>
                             </tr>
                             <tr>
-                                <td><strong>Kecepatan Maksimal</strong></td>
+                                <td><strong>Kecepatan Maks</strong></td>
                                 <td>2 – 3 Mbps</td>
                                 <td>11 Mbps – 46 Gbps (Wi-Fi 7)</td>
                                 <td>100+ Mbps – 1 Gbps</td>
                                 <td>10 – 20 Gbps (mmWave)</td>
                             </tr>
                             <tr>
-                                <td><strong>Manajemen Mobilitas</strong></td>
-                                <td>Terbatas satu Piconet</td>
-                                <td>Handoff antar-AP (1 ESS)</td>
+                                <td><strong>Pindah Lokasi</strong></td>
+                                <td>Terbatas 1 Piconet</td>
+                                <td>Pindah AP dalam 1 ESS</td>
                                 <td>Handoff penuh + GTP + MME/HSS</td>
-                                <td>Ultra-dense handoff + SDN Core</td>
+                                <td>Handoff cepat + SDN Core</td>
                             </tr>
                             <tr>
-                                <td><strong>Keunggulan Utama</strong></td>
-                                <td>Sangat hemat daya, tanpa AP</td>
-                                <td>Spektrum gratis, murah &amp; cepat</td>
-                                <td>Cakupan luas &amp; mobilitas tinggi</td>
-                                <td>Latensi &lt;1 ms, massive IoT &amp; eMBB</td>
+                                <td><strong>Kelebihan Utama</strong></td>
+                                <td>Sangat hemat baterai, tanpa AP</td>
+                                <td>Frekuensi gratis, murah, cepat</td>
+                                <td>Area luas &amp; stabil saat bergerak</td>
+                                <td>Delay &lt;1 ms, banyak IoT &amp; eMBB</td>
                             </tr>
                         </tbody>
                     </table>
                     <div class="info-box-green" style="margin-top:10px;">
-                        <strong>Kesimpulan Utama:</strong> Komunikasi radio menghadapi tantangan fisik inheren (<em>path
-                            loss</em>, <em>multipath</em>, <em>hidden terminal</em>, <em>rate anomaly</em>), sehingga
-                        menuntut protokol akses adaptif (CSMA/CA, OFDM), perencanaan radio multi-AP yang tepat, dan
-                        manajemen mobilitas terstruktur (Mobile IP / GTP Tunneling).
+                        <strong>Ringkasan:</strong> Sinyal radio rentan gangguan (<em>path loss</em>, <em>multipath</em>, <em>hidden terminal</em>, <em>rate anomaly</em>), sehingga jaringan nirkabel membutuhkan protokol akses khusus (CSMA/CA, OFDM), penataan kanal AP yang tepat, dan manajemen mobilitas (Mobile IP / GTP Tunneling).
                     </div>
                 </div>
-                <aside class="notes">Gunakan matriks sintesis tunggal ini (tanpa duplikasi tabel awal) untuk mengulas
-                    seluruh teknologi nirkabel sebelum masuk ke rincian Tugas Praktikum Mandiri.</aside>
+                <aside class="notes">Gunakan tabel ini untuk mereview perbedaan Bluetooth, Wi-Fi, 4G, dan 5G sebelum menjelaskan tugas praktikum.</aside>
             </section>
 
             <!-- SLIDE 31: TUGAS PRAKTIKUM MANDIRI -->
@@ -2269,49 +2122,36 @@
                 <div class="tugas-box" style="font-size: .65em;">
                     <h3>📝 Tugas Praktikum Mandiri: Audit Wi-Fi, Konfigurasi AP &amp; Mobilitas</h3>
                     <p style="font-size: .62em; margin-bottom: 10px; color: #e8f5e9;">
-                        Lakukan audit spektrum Wi-Fi riil, perancangan konfigurasi Access Point di simulator jaringan,
-                        dan analisis mekanisme Mobile IP berikut:
+                        Lakukan pengecekan Wi-Fi di lingkungan nyata, buat simulasi Access Point di Packet Tracer, dan jelaskan cara kerja Mobile IP berikut:
                     </p>
                     <div class="tugas-soal">
-                        <p><span class="num">1.</span> <strong>Audit Kanal &amp; Sinyal Wi-Fi Lingkungan Nyata:</strong>
-                            Jalankan utilitas pemindai nirkabel (seperti WiFi Analyzer /
-                            <code>netsh wlan show networks mode=bssid</code> / Wireshark) di sekitar kampus atau kos.
-                            Catat SSID, BSSID MAC, pita frekuensi (2.4/5 GHz), nomor kanal, RSSI (dBm), serta
-                            identifikasi apakah ada tumpang tindih di luar kanal 1, 6, 11.
+                        <p><span class="num">1.</span> <strong>Audit Kanal &amp; Sinyal Wi-Fi Sekitar:</strong>
+                            Gunakan aplikasi pemindai Wi-Fi (seperti WiFi Analyzer / <code>netsh wlan show networks mode=bssid</code> / Wireshark) di kampus atau kos.
+                            Catat SSID, BSSID MAC, pita frekuensi (2.4/5 GHz), nomor kanal, RSSI (dBm), dan cek apakah ada yang tumpang tindih di luar kanal 1, 6, 11.
                         </p>
                     </div>
                     <div class="tugas-soal">
-                        <p><span class="num">2.</span> <strong>Simulasi Infrastruktur Access Point (Cisco Packet
-                                Tracer):</strong> Bangun topologi terdiri atas 1 Router Gateway, 1 Switch, 2 Access
-                            Point (<code>AP-A</code> Kanal 1, <code>AP-B</code> Kanal 6), dan minimal 4 perangkat
-                            nirkabel (Laptop/Smartphone) dengan SSID berbeda dan pengalamatan IP otomatis dari DHCP
-                            Server Router.</p>
+                        <p><span class="num">2.</span> <strong>Simulasi Access Point (Cisco Packet Tracer):</strong>
+                            Buat topologi berisi 1 Router Gateway, 1 Switch, 2 Access Point (<code>AP-A</code> Kanal 1, <code>AP-B</code> Kanal 6), dan minimal 4 perangkat nirkabel (Laptop/Smartphone) dengan SSID berbeda serta IP otomatis dari DHCP Server Router.</p>
                     </div>
                     <div class="tugas-soal">
-                        <p><span class="num">3.</span> <strong>Pengamanan Wireless &amp; Pengujian Handoff:</strong>
-                            Konfigurasikan keamanan enkripsi <strong>WPA2-PSK (AES)</strong> pada kedua AP. Lakukan uji
-                            konektivitas (<em>Ping</em>) ke Router serta simulasi perpindahan klien dari jangkauan
-                            <code>AP-A</code> menuju <code>AP-B</code>.
+                        <p><span class="num">3.</span> <strong>Keamanan Wi-Fi &amp; Uji Handoff:</strong>
+                            Pasang keamanan <strong>WPA2-PSK (AES)</strong> di kedua AP. Uji <em>Ping</em> ke Router dan simulasikan perpindahan klien dari area <code>AP-A</code> ke <code>AP-B</code>.
                         </p>
                     </div>
                     <div class="tugas-soal">
-                        <p><span class="num">4.</span> <strong>Analisis Teoretis CSMA/CA &amp; Hidden Terminal:</strong>
-                            Jelaskan secara teknis bagaimana mekanisme <code>DIFS</code>, <code>RTS/CTS</code>,
-                            <code>NAV</code>, dan <code>ACK</code> menyelamatkan transmisi saat dua klien tidak saling
-                            mendengar di jaringan Wi-Fi yang Anda bangun.
+                        <p><span class="num">4.</span> <strong>Analisis CSMA/CA &amp; Hidden Terminal:</strong>
+                            Jelaskan cara kerja <code>DIFS</code>, <code>RTS/CTS</code>, <code>NAV</code>, dan <code>ACK</code> untuk mencegah tabrakan data saat dua klien tidak saling mendengar di Wi-Fi yang Anda buat.
                         </p>
                     </div>
                     <div class="tugas-soal">
-                        <p><span class="num">5.</span> <strong>Studi Kasus Mobile IP &amp; 4G LTE:</strong> Gambarkan
-                            alur paket saat host berpindah ke <em>Visited Network</em> menggunakan <em>Indirect
-                                Routing</em> (Home Agent, Foreign Agent, Care-of Address) serta jelaskan fungsi
-                            <em>Triangle Routing</em> dibanding <em>Direct Routing</em>.
+                        <p><span class="num">5.</span> <strong>Studi Kasus Mobile IP &amp; 4G LTE:</strong>
+                            Gambarkan alur paket saat perangkat pindah ke <em>Visited Network</em> memakai <em>Indirect Routing</em> (Home Agent, Foreign Agent, Care-of Address) dan jelaskan beda <em>Triangle Routing</em> vs <em>Direct Routing</em>.
                         </p>
                     </div>
                     <div class="tugas-soal">
-                        <p><span class="num">6.</span> <strong>Penyusunan Laporan Praktikum:</strong> Susun seluruh
-                            hasil pengukuran, tangkapan layar konfigurasi AP &amp; bukti ping pada Packet Tracer, serta
-                            analisis kritis ke dalam laporan berstandar template A4 margin 3 cm.</p>
+                        <p><span class="num">6.</span> <strong>Laporan Praktikum:</strong>
+                            Kumpulkan semua hasil ukur, screenshot setting AP &amp; bukti ping Packet Tracer, serta analisis ke dalam laporan template A4 margin 3 cm.</p>
                     </div>
                     <div class="tugas-info">
                         <div class="tugas-chip"><i class="bi bi-clock-fill"></i> Batas Waktu: 1 Minggu</div>
@@ -2321,8 +2161,7 @@
                             / LMS</div>
                     </div>
                 </div>
-                <aside class="notes">Tugas praktikum mandiri Pertemuan 14 kini didukung langsung oleh materi baru RSSI
-                    dBm (butir 1) dan panduan setup AP Lab &amp; Packet Tracer (butir 2 &amp; 3).</aside>
+                <aside class="notes">Jelaskan 6 poin tugas ini ke mahasiswa dan ingatkan bahwa panduan RSSI (nomor 1) serta setup AP (nomor 2–3) sudah ada di slide sebelumnya dan di template laporan.</aside>
             </section>
 
             <!-- SLIDE 32: PENUTUP / Q&A -->
@@ -2331,18 +2170,14 @@
                 <div style="font-size: 2.2em; color: #1565c0; margin: 15px 0;">
                     <i class="bi bi-chat-dots-fill"></i>
                 </div>
-                <p>Pertemuan berikutnya: <strong>Pertemuan 15: Studi Kasus &amp; Tren Jaringan (SOHO, IoT, Edge Device
-                        &amp; SDN)</strong></p>
+                <p>Pertemuan berikutnya: <strong>Pertemuan 15: Studi Kasus &amp; Tren Jaringan (SOHO, IoT, Edge Device &amp; SDN)</strong></p>
                 <p class="text-small" style="color: #64748b; max-width: 720px; margin: 10px auto;">
-                    Persiapkan pemahaman mengenai desain jaringan kantor kecil/rumah (SOHO), ekosistem Internet of
-                    Things (IoT) &amp; Edge Computing, pemisahan control-data plane pada Software-Defined Networking
-                    (SDN), serta isu etika dan privasi data.
+                    Minggu depan kita akan melihat penerapan nyata jaringan rumah/kantor kecil (SOHO), perangkat IoT &amp; Edge AI, jaringan berbasis software (SDN), serta aturan etika &amp; privasi data.
                 </p>
                 <div style="margin-top: 25px; font-size: .55em; color: #94a3b8;">
                     <p>Program Studi Teknik Informatika - Institut Teknologi Sumatera (ITERA)</p>
                 </div>
-                <aside class="notes">Beri kesempatan mahasiswa bertanya mengenai protokol CSMA/CA, skala RSSI dBm,
-                    perencanaan kanal Wi-Fi, 4G/5G, atau Mobile IP sebelum menutup perkuliahan.</aside>
+                <aside class="notes">Buka sesi tanya jawab terkait CSMA/CA, cara baca RSSI dBm, pembagian kanal Wi-Fi, 4G/5G, atau Mobile IP sebelum menutup kelas.</aside>
             </section>
 
         </div><!-- /slides -->
@@ -2609,6 +2444,269 @@
             if (haSt) { haSt.className = 'sim-tag-dns'; haSt.textContent = 'READY'; }
             if (faSt) { faSt.className = 'sim-tag-req'; faSt.textContent = 'STANDBY'; }
         }
+    </script>
+
+    <!-- Interactive Abbreviation Tooltip Engine (Pertemuan 14) -->
+    <script>
+        (function () {
+            const GLOSSARY = {
+                'RSSI': ['Received Signal Strength Indicator', 'Ukuran kuat sinyal nirkabel yang diterima perangkat, biasanya dinyatakan dalam satuan dBm.'],
+                'dBm': ['Desibel-miliwatt', 'Satuan daya sinyal radio; makin mendekati nol (misalnya -45 dBm), sinyal makin kuat.'],
+                'SNR': ['Signal-to-Noise Ratio', 'Perbandingan kekuatan sinyal utama terhadap derau latar belakang di saluran nirkabel.'],
+                'BER': ['Bit Error Rate', 'Persentase bit data yang rusak atau keliru saat diterima di ujung tujuan.'],
+                'TX Power': ['Transmit Power', 'Besar daya pancar yang dikeluarkan antena pemancar saat mengirim sinyal radio.'],
+                'QAM-256': ['Quadrature Amplitude Modulation 256', 'Teknik modulasi padat yang mengemas 8 bit dalam satu simbol sinyal saat kondisi jaringan sangat bersih.'],
+                'QAM-16': ['Quadrature Amplitude Modulation 16', 'Teknik modulasi menengah yang membawa 4 bit per simbol untuk menjaga keseimbangan kecepatan dan stabilitas.'],
+                'BPSK': ['Binary Phase-Shift Keying', 'Modulasi paling sederhana (1 bit per simbol) yang tetap tahan gangguan walau sinyal lemah.'],
+                'IEEE': ['Institute of Electrical and Electronics Engineers', 'Organisasi standar internasional yang menerbitkan keluarga standar jaringan seperti 802.11 (Wi-Fi) dan 802.3 (Ethernet).'],
+                'DSSS': ['Direct-Sequence Spread Spectrum', 'Teknik penyebaran sinyal radio ke pita frekuensi lebih lebar agar lebih tahan terhadap interferensi.'],
+                'OFDMA': ['Orthogonal Frequency-Division Multiple Access', 'Pembagian satu kanal Wi-Fi menjadi banyak sub-kanal kecil agar beberapa perangkat bisa mengirim data bersamaan.'],
+                'OFDM': ['Orthogonal Frequency-Division Multiplexing', 'Teknik memecah aliran data ke banyak frekuensi paralel yang saling rapat tanpa saling mengganggu.'],
+                'MU-MIMO': ['Multi-User Multiple-Input Multiple-Output', 'Kemampuan Access Point melayani beberapa perangkat sekaligus secara paralel memakai banyak antena.'],
+                'MIMO': ['Multiple-Input Multiple-Output', 'Penggunaan beberapa antena pemancar dan penerima sekaligus untuk melipatgandakan kecepatan dan kestabilan sinyal.'],
+                'TWT': ['Target Wake Time', 'Fitur Wi-Fi 6 yang menjadwalkan kapan perangkat bangun dan tidur agar baterai ponsel atau IoT lebih hemat.'],
+                'MLO': ['Multi-Link Operation', 'Fitur Wi-Fi 7 yang menggabungkan beberapa pita frekuensi (seperti 5 GHz dan 6 GHz) sekaligus dalam satu koneksi.'],
+                'BSS': ['Basic Service Set', 'Satu sel jaringan Wi-Fi dasar yang terdiri dari satu Access Point dan perangkat yang terhubung padanya.'],
+                'ESS': ['Extended Service Set', 'Gabungan beberapa Access Point dengan nama Wi-Fi (SSID) yang sama agar pengguna bisa berpindah ruangan tanpa putus.'],
+                'SSID': ['Service Set Identifier', 'Nama jaringan Wi-Fi yang muncul di daftar pilihan saat perangkat mencari koneksi.'],
+                'BSSID': ['Basic Service Set Identifier', 'Alamat fisik (MAC address) unik milik satu radio Access Point tertentu.'],
+                'CSMA/CA': ['Carrier Sense Multiple Access with Collision Avoidance', 'Aturan antre Wi-Fi yang mencegah tabrakan data dengan cara mendengar kanal dulu dan menunggu jeda acak sebelum mengirim.'],
+                'CSMA/CD': ['Carrier Sense Multiple Access with Collision Detection', 'Aturan pada Ethernet kabel lama yang mendeteksi tabrakan saat pengiriman berlangsung lalu mengulang pengiriman.'],
+                'DIFS': ['Distributed Inter-Frame Space', 'Jeda waktu tunggu wajib sebelum perangkat Wi-Fi mulai mengirim frame data baru di kanal yang kosong.'],
+                'SIFS': ['Short Inter-Frame Space', 'Jeda waktu paling singkat di Wi-Fi, khusus untuk balasan cepat seperti ACK atau CTS agar tidak disela perangkat lain.'],
+                'RTS/CTS': ['Request to Send / Clear to Send', 'Mekanisme pesan pendek pemesanan kanal sebelum kirim data besar untuk mencegah tabrakan akibat hidden terminal.'],
+                'RTS': ['Request to Send', 'Frame pendek yang dikirim klien ke Access Point untuk meminta izin memakai saluran nirkabel.'],
+                'CTS': ['Clear to Send', 'Frame balasan dari Access Point yang memberi izin kirim sekaligus meminta perangkat lain diam sementara.'],
+                'NAV': ['Network Allocation Vector', 'Penghitung mundur virtual di setiap perangkat Wi-Fi yang menandai berapa lama kanal sedang dipakai perangkat lain.'],
+                'ACK': ['Acknowledgement', 'Pesan konfirmasi singkat dari penerima yang menandakan frame atau paket sudah sampai tanpa rusak.'],
+                'CW': ['Contention Window', 'Rentang angka acak yang dipakai perangkat Wi-Fi untuk menentukan lama waktu tunggu (backoff) sebelum mengirim ulang.'],
+                'ARQ': ['Automatic Repeat Request', 'Mekanisme kirim ulang otomatis di lapisan link atau transport apabila frame rusak atau tidak mendapat ACK.'],
+                'AIMD': ['Additive Increase Multiplicative Decrease', 'Strategi TCP menaikkan kecepatan kirim pelan-pelan, lalu menurunkannya drastis menjadi separuh saat terjadi kehilangan paket.'],
+                'BBR': ['Bottleneck Bandwidth and Round-trip propagation time', 'Algoritma kontrol kemacetan TCP modern dari Google yang mengukur kapasitas jalur dan RTT, bukan hanya menunggu paket hilang.'],
+                'WDS': ['Wireless Distribution System', 'Mode penghubung antar Access Point secara nirkabel untuk memperluas jangkauan tanpa menarik kabel LAN tambahan.'],
+                'MANET': ['Mobile Ad-hoc Network', 'Jaringan nirkabel sementara antar perangkat bergerak yang saling meneruskan data langsung tanpa router atau menara tetap.'],
+                'VANET': ['Vehicular Ad-hoc Network', 'Jaringan ad-hoc khusus antar kendaraan dan rambu jalan untuk berbagi info keselamatan serta kondisi lalu lintas.'],
+                'PAN': ['Personal Area Network', 'Jaringan jarak sangat dekat (beberapa meter) di sekitar satu pengguna, misalnya Bluetooth antara ponsel dan earphone.'],
+                'FHSS': ['Frequency-Hopping Spread Spectrum', 'Teknik berpindah-pindah frekuensi radio sangat cepat (seperti di Bluetooth) agar tidak mudah terganggu sinyal lain.'],
+                'TDM': ['Time-Division Multiplexing', 'Pembagian satu saluran komunikasi berdasarkan jatah slot waktu bergiliran untuk tiap perangkat.'],
+                'BLE': ['Bluetooth Low Energy', 'Varian Bluetooth berdaya sangat rendah untuk sensor, jam pintar, dan perangkat IoT yang harus hemat baterai.'],
+                'LTE': ['Long-Term Evolution', 'Standar jaringan seluler 4G berbasis IP penuh untuk akses data seluler berkecepatan tinggi.'],
+                'RAN': ['Radio Access Network', 'Bagian jaringan seluler yang terdiri dari menara pemancar (BTS/eNode-B/gNB) yang menghubungkan ponsel lewat gelombang radio.'],
+                'EPC': ['Evolved Packet Core', 'Jaringan inti 4G LTE yang mengatur autentikasi pengguna, mobilitas, dan rute paket data ke internet.'],
+                'UE': ['User Equipment', 'Sebutan standar untuk perangkat pengguna di jaringan seluler, seperti ponsel pintar atau modem seluler.'],
+                'IMSI': ['International Mobile Subscriber Identity', 'Nomor identitas unik pelanggan yang tersimpan di kartu SIM untuk dikenali operator seluler.'],
+                'eNode-B': ['Evolved Node B', 'Menara pemancar (base station) pada jaringan 4G LTE yang mengatur koneksi radio langsung ke ponsel pengguna.'],
+                'BTS': ['Base Transceiver Station', 'Perangkat pemancar dan penerima radio di menara seluler yang melayani satu area cakupan (sel).'],
+                'MME': ['Mobility Management Entity', 'Komponen pengendali di inti 4G LTE yang mengurus autentikasi kartu SIM, paging, dan perpindahan antar menara.'],
+                'HSS': ['Home Subscriber Server', 'Basis data pusat milik operator seluler yang menyimpan profil pelanggan, paket data, dan kunci keamanan SIM.'],
+                'S-GW': ['Serving Gateway', 'Router lokal di inti 4G LTE yang meneruskan paket data pengguna antar menara saat ponsel berpindah tempat.'],
+                'P-GW': ['Packet Data Network Gateway', 'Gerbang utama jaringan 4G LTE menuju internet yang juga memberi alamat IP ke ponsel pelanggan.'],
+                'GTP': ['GPRS Tunneling Protocol', 'Protokol pembungkus (tunnel) di jaringan seluler untuk membawa paket data pengguna melewati jaringan inti operator.'],
+                'NR': ['New Radio', 'Standar antarmuka radio baru yang dipakai pada jaringan seluler 5G.'],
+                'FR1': ['Frequency Range 1', 'Pita frekuensi 5G di bawah 6 GHz (Sub-6 GHz) yang jangkauannya luas dan mudah menembus dinding.'],
+                'FR2': ['Frequency Range 2', 'Pita frekuensi 5G gelombang milimeter (mmWave, di atas 24 GHz) dengan kecepatan sangat tinggi tetapi jarak pancar pendek.'],
+                'eMBB': ['Enhanced Mobile Broadband', 'Layanan 5G yang fokus pada kecepatan data tinggi untuk streaming resolusi tinggi dan unduhan besar.'],
+                'URLLC': ['Ultra-Reliable Low-Latency Communications', 'Layanan 5G dengan latensi sangat rendah dan keandalan tinggi, misalnya untuk mobil otonom atau kendali robot industri.'],
+                'mMTC': ['Massive Machine-Type Communications', 'Layanan 5G untuk menghubungkan jutaan sensor IoT hemat daya di area yang padat.'],
+                'PoA': ['Point of Attachment', 'Titik koneksi fisik tempat perangkat bergerak saat ini menempel ke jaringan, misalnya Access Point atau menara seluler.'],
+                'BGP': ['Border Gateway Protocol', 'Protokol routing antar jaringan besar (Autonomous System) yang menjaga rute lalu lintas global di internet.'],
+                'CoA': ['Care-of Address', 'Alamat IP sementara yang diberikan jaringan asing kepada perangkat bergerak saat berada di luar jaringan asalnya.'],
+                'RFC': ['Request for Comments', 'Dokumen standar resmi dari IETF yang mendefinisikan cara kerja protokol internet.'],
+                'IETF': ['Internet Engineering Task Force', 'Komunitas teknis internasional yang merancang dan memelihara standar protokol internet seperti TCP/IP.'],
+                'MN': ['Mobile Node', 'Perangkat bergerak (ponsel atau laptop) yang berpindah jaringan sambil mempertahankan koneksi IP tetap.'],
+                'HA': ['Home Agent', 'Router di jaringan asal Mobile IP yang mencatat posisi terkini perangkat dan meneruskan paket ke jaringan asing.'],
+                'FA': ['Foreign Agent', 'Router di jaringan tujuan (asing) yang memberi Care-of Address dan menerima paket terowongan dari Home Agent.'],
+                'SLAAC': ['Stateless Address Autoconfiguration', 'Cara IPv6 membuat alamat IP secara otomatis dari prefix router tanpa membutuhkan server DHCP.'],
+                'ICMP': ['Internet Control Message Protocol', 'Protokol pendukung IP untuk mengirim pesan diagnosa dan kesalahan jaringan, seperti yang dipakai perintah ping.'],
+                'CCI': ['Co-Channel Interference', 'Gangguan saat dua Access Point berdekatan memakai nomor kanal yang sama sehingga harus bergantian menunggu.'],
+                'ACI': ['Adjacent-Channel Interference', 'Gangguan akibat kanal dua Access Point saling bertumpuk sebagian, sehingga sinyalnya saling merusak menjadi derau.'],
+                'UNII-1': ['Unlicensed National Information Infrastructure Band 1', 'Kelompok kanal 5 GHz bawah (kanal 36 sampai 48) yang bebas dipakai di dalam ruangan tanpa perlu sensor radar.'],
+                'UNII-3': ['Unlicensed National Information Infrastructure Band 3', 'Kelompok kanal 5 GHz atas (kanal 149 sampai 165) yang stabil untuk Wi-Fi kantor dan ruang publik tanpa gangguan DFS.'],
+                'DFS': ['Dynamic Frequency Selection', 'Aturan wajib di sebagian kanal 5 GHz agar Access Point langsung pindah kanal jika mendeteksi sinyal radar cuaca atau bandara.'],
+                'PoE': ['Power over Ethernet', 'Teknologi yang mengalirkan listrik sekaligus data lewat satu kabel LAN, sehingga Access Point tidak perlu colokan listrik terpisah.'],
+                'WPA2-PSK': ['Wi-Fi Protected Access 2 - Pre-Shared Key', 'Keamanan Wi-Fi standar rumah yang memakai satu kata sandi bersama untuk semua pengguna.'],
+                'WPA3-SAE': ['Wi-Fi Protected Access 3 - Simultaneous Authentication of Equals', 'Keamanan Wi-Fi terbaru yang tahan serangan tebakan sandi luring (offline brute-force) dengan pertukaran kunci lebih kuat.'],
+                '802.1X': ['IEEE 802.1X Port-Based Network Access Control', 'Standar autentikasi jaringan perusahaan yang mewajibkan setiap pengguna login memakai akun unik sebelum mendapat akses jaringan.'],
+                'RADIUS': ['Remote Authentication Dial-In User Service', 'Server pusat yang memeriksa username dan password pengguna jaringan kampus atau kantor sebelum memberi izin akses.'],
+                'AES': ['Advanced Encryption Standard', 'Algoritma enkripsi simetris yang kuat dan cepat untuk melindungi isi paket data Wi-Fi maupun jaringan kabel.'],
+                'VLAN': ['Virtual Local Area Network', 'Pemisahan jaringan secara logis di dalam satu switch atau Access Point agar lalu lintas antar kelompok tetap terisolasi.'],
+                'DHCP': ['Dynamic Host Configuration Protocol', 'Layanan otomatis yang membagikan alamat IP, subnet mask, gateway, dan DNS ke setiap perangkat yang baru terhubung.'],
+                'NAT': ['Network Address Translation', 'Proses menerjemahkan alamat IP privat di jaringan lokal menjadi alamat IP publik agar banyak perangkat bisa berbagi satu koneksi internet.'],
+                'SOHO': ['Small Office / Home Office', 'Jaringan skala kecil untuk rumah atau kantor rintisan yang biasanya cukup memakai satu router serbaguna.'],
+                'VoIP': ['Voice over Internet Protocol', 'Teknologi panggilan suara melalui jaringan internet yang sangat sensitif terhadap keterlambatan (latensi) dan paket hilang.']
+            };
+
+            let initialized = false;
+            const SKIP_SELECTOR = 'aside.notes, script, style, button, select, input, textarea, .title-box, .footer-branding, .sim-log, .formula-box, .katex, abbr.glos-term, h1, h2, svg';
+
+            function escapeRe(s) {
+                return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            }
+
+            function initGlossaryTooltips() {
+                if (initialized) return;
+                initialized = true;
+
+                const keys = Object.keys(GLOSSARY).sort((a, b) => b.length - a.length);
+                const re = new RegExp('(^|[^A-Za-z0-9_-])(' + keys.map(escapeRe).join('|') + ')(?=$|[^A-Za-z0-9_-])', 'g');
+
+                const sections = document.querySelectorAll('.reveal .slides section');
+                sections.forEach(sec => {
+                    const walker = document.createTreeWalker(sec, NodeFilter.SHOW_TEXT, {
+                        acceptNode(node) {
+                            const val = node.nodeValue;
+                            if (!val || !val.trim() || val.indexOf('$') !== -1) return NodeFilter.FILTER_REJECT;
+                            const parent = node.parentElement;
+                            if (!parent || parent.closest(SKIP_SELECTOR)) return NodeFilter.FILTER_REJECT;
+                            return NodeFilter.FILTER_ACCEPT;
+                        }
+                    });
+
+                    const nodes = [];
+                    let cur;
+                    while ((cur = walker.nextNode())) nodes.push(cur);
+
+                    nodes.forEach(node => {
+                        const text = node.nodeValue;
+                        re.lastIndex = 0;
+                        if (!re.test(text)) return;
+
+                        re.lastIndex = 0;
+                        const frag = document.createDocumentFragment();
+                        let lastIdx = 0;
+                        let m;
+                        while ((m = re.exec(text)) !== null) {
+                            const prefix = m[1];
+                            const term = m[2];
+                            const termStart = m.index + prefix.length;
+                            if (termStart > lastIdx) {
+                                frag.appendChild(document.createTextNode(text.slice(lastIdx, termStart)));
+                            }
+                            const abbr = document.createElement('abbr');
+                            abbr.className = 'glos-term';
+                            abbr.setAttribute('tabindex', '0');
+                            abbr.setAttribute('data-glos', term);
+                            abbr.textContent = term;
+                            frag.appendChild(abbr);
+                            lastIdx = termStart + term.length;
+                        }
+                        if (lastIdx < text.length) {
+                            frag.appendChild(document.createTextNode(text.slice(lastIdx)));
+                        }
+                        node.parentNode.replaceChild(frag, node);
+                    });
+                });
+
+                const tip = document.createElement('div');
+                tip.id = 'glos-tooltip';
+                tip.setAttribute('role', 'tooltip');
+                tip.innerHTML = '<div class="glos-tip-head"><span class="glos-tip-key"></span><span class="glos-tip-full"></span></div><div class="glos-tip-desc"></div>';
+                document.body.appendChild(tip);
+
+                const tipKey = tip.querySelector('.glos-tip-key');
+                const tipFull = tip.querySelector('.glos-tip-full');
+                const tipDesc = tip.querySelector('.glos-tip-desc');
+                let pinnedEl = null;
+                let activeEl = null;
+
+                function positionTip(target) {
+                    const rect = target.getBoundingClientRect();
+                    const tipRect = tip.getBoundingClientRect();
+                    const margin = 12;
+                    let top = rect.top - tipRect.height - 10;
+                    if (top < margin) {
+                        top = rect.bottom + 10;
+                    }
+                    let left = rect.left + (rect.width / 2) - (tipRect.width / 2);
+                    left = Math.max(margin, Math.min(left, window.innerWidth - tipRect.width - margin));
+                    tip.style.top = Math.round(top) + 'px';
+                    tip.style.left = Math.round(left) + 'px';
+                }
+
+                function showTip(el) {
+                    const key = el.getAttribute('data-glos');
+                    const entry = GLOSSARY[key];
+                    if (!entry) return;
+                    activeEl = el;
+                    tipKey.textContent = key;
+                    tipFull.textContent = entry[0];
+                    tipDesc.textContent = entry[1];
+                    tip.classList.add('is-visible');
+                    positionTip(el);
+                }
+
+                function hideTip(force) {
+                    if (!force && pinnedEl) return;
+                    if (pinnedEl) {
+                        pinnedEl.classList.remove('is-pinned');
+                        pinnedEl = null;
+                    }
+                    activeEl = null;
+                    tip.classList.remove('is-visible');
+                }
+
+                document.addEventListener('mouseover', e => {
+                    const el = e.target.closest && e.target.closest('.glos-term');
+                    if (el && !pinnedEl) showTip(el);
+                });
+
+                document.addEventListener('mouseout', e => {
+                    const el = e.target.closest && e.target.closest('.glos-term');
+                    if (el && !pinnedEl && activeEl === el) hideTip(false);
+                });
+
+                document.addEventListener('focusin', e => {
+                    const el = e.target.closest && e.target.closest('.glos-term');
+                    if (el && !pinnedEl) showTip(el);
+                });
+
+                document.addEventListener('focusout', e => {
+                    const el = e.target.closest && e.target.closest('.glos-term');
+                    if (el && !pinnedEl && activeEl === el) hideTip(false);
+                });
+
+                document.addEventListener('click', e => {
+                    const el = e.target.closest && e.target.closest('.glos-term');
+                    if (el) {
+                        e.stopPropagation();
+                        if (pinnedEl === el) {
+                            hideTip(true);
+                        } else {
+                            if (pinnedEl) pinnedEl.classList.remove('is-pinned');
+                            pinnedEl = el;
+                            el.classList.add('is-pinned');
+                            showTip(el);
+                        }
+                    } else if (pinnedEl) {
+                        hideTip(true);
+                    }
+                });
+
+                document.addEventListener('keydown', e => {
+                    if (e.key === 'Escape') hideTip(true);
+                });
+
+                window.addEventListener('resize', () => {
+                    if (activeEl) positionTip(activeEl);
+                });
+
+                if (typeof Reveal !== 'undefined' && typeof Reveal.on === 'function') {
+                    Reveal.on('slidechanged', () => hideTip(true));
+                }
+            }
+
+            if (typeof Reveal !== 'undefined') {
+                if (typeof Reveal.isReady === 'function' && Reveal.isReady()) {
+                    initGlossaryTooltips();
+                } else if (typeof Reveal.on === 'function') {
+                    Reveal.on('ready', initGlossaryTooltips);
+                } else {
+                    document.addEventListener('DOMContentLoaded', initGlossaryTooltips);
+                }
+            } else {
+                document.addEventListener('DOMContentLoaded', initGlossaryTooltips);
+            }
+        })();
     </script>
 
 </body>
