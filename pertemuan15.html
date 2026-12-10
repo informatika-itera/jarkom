@@ -1077,98 +1077,100 @@
                     (SDN dan NFV), tidak lagi disetting manual satu per satu router.</aside>
             </section>
 
-            <!-- SLIDE 15: MENGAPA BUTUH SDN? DEKOPLING CONTROL & DATA PLANE -->
-            <section data-topic="Mengapa Butuh SDN? Pemisahan Control &amp; Data Plane">
-                <h3>Mengapa Butuh SDN? Pemisahan Control &amp; Data Plane</h3>
+            <!-- SLIDE 15: APA ITU SDN & KENAPA JADI TREN JARINGAN MODERN? -->
+            <section data-topic="Apa Itu SDN &amp; Tren Jaringan Modern">
+                <h3>Apa Itu SDN &amp; Kenapa Jadi Tren Modern?</h3>
                 <div class="layout-text-img">
                     <div class="lcol-text">
                         <div class="card card-compact">
-                            <div class="sec-bar sec-bar-green"><i class="bi bi-shuffle"></i> Masalah Router Lama &amp;
-                                Solusi SDN</div>
+                            <div class="sec-bar sec-bar-green"><i class="bi bi-shuffle"></i> Masalah Cara Lama, Ide SDN
+                                &amp; Trennya</div>
                             <ul>
-                                <li><strong>Kelemahan Router Lama:</strong> Bagian penentu rute (<em>Control Plane</em>)
-                                    dan bagian penerus paket (<em>Data Plane</em>) menyatu dalam satu alat fisik mahal
-                                    dari satu vendor. Setting manual satu per satu lewat CLI lambat dan rawan salah.
+                                <li><strong>Masalah Jaringan Lama:</strong> Di router biasa, "otak" pengatur rute
+                                    (<em>Control Plane</em>) dan "otot" pengirim paket (<em>Data Plane</em>) menyatu di
+                                    tiap alat. Jika ada 100 switch, admin harus setting manual satu per satu lewat CLI.
                                 </li>
-                                <li><strong>Cara Kerja SDN (<em>Decoupling</em>):</strong> Memisahkan fungsi pengatur
-                                    dari fungsi penerus paket:
-                                    <br>&bull; <em>Control Plane:</em> Dipusatkan pada satu server software bernama
-                                    <strong>SDN Controller</strong>.
-                                    <br>&bull; <em>Data Plane:</em> Switch di bawah dibuat sederhana (<em>White-box
-                                        Switch</em>), lebih murah, dan fokus meneruskan paket.
+                                <li><strong>Ide Sederhana SDN:</strong> Pisahkan otak dan ototnya, mirip <strong>pusat
+                                        kendali lampu lalu lintas</strong>:
+                                    <br>&bull; <em>Otak Pusat (SDN Controller):</em> Satu server software yang melihat
+                                    seluruh peta jaringan dan menentukan semua rute.
+                                    <br>&bull; <em>Pengirim di Lapangan (Switch):</em> Switch tinggal mengikuti perintah
+                                    dari pusat, sehingga lebih sederhana dan murah.
                                 </li>
-                                <li><strong>Keuntungan:</strong> Jaringan bisa diprogram lewat kode
-                                    (<em>programmable</em>), mudah disesuaikan saat trafik berubah, dan tidak bergantung
-                                    pada satu merek.</li>
+                                <li><strong>Tren SDN Saat Ini:</strong> Dipakai luas di <strong>Cloud Data Center</strong>
+                                    (AWS, Google, Azure) dan <strong>SD-WAN</strong> untuk mengatur ratusan cabang atau
+                                    server secara otomatis lewat satu dasbor tanpa setting alat satu per satu.</li>
                             </ul>
                         </div>
                     </div>
                     <div class="rcol-img">
                         <img src="images/week15/sdn_decoupling_control_data.jpg"
                             alt="Perbandingan Router Tradisional vs Arsitektur SDN Control &amp; Data Plane">
-                        <div class="img-caption">Perbandingan Arsitektur: Router Tradisional (Menyatu) vs SDN (Control
-                            &amp; Data Terpisah)</div>
+                        <div class="img-caption">Cara Lama (Tiap Router Punya Otak Sendiri) vs SDN (Satu Otak Pusat
+                            Mengatur Semua Switch)</div>
                     </div>
                 </div>
-                <aside class="notes">Jelaskan bedanya secara singkat: di router tradisional setiap perangkat menentukan
-                    rute sendiri-sendiri, sedangkan di SDN satu Controller pusat memegang peta seluruh jaringan lalu
-                    mengirim aturan ke tiap switch.</aside>
+                <aside class="notes">Analogi mudah di kelas: bayangkan 50 persimpangan jalan. Cara lama berarti petugas
+                    harus datang mengatur tiap lampu merah satu per satu. SDN berarti semua lampu merah dikendalikan dari
+                    satu ruang kontrol pusat lewat komputer. Tren nyatanya sekarang adalah SD-WAN dan jaringan Cloud.</aside>
             </section>
 
-            <!-- SLIDE 16: ARSITEKTUR TIGA LAPISAN SDN & ANTARMUKA API -->
-            <section data-topic="Arsitektur Tiga Lapisan SDN &amp; Antarmuka API">
-                <h3>Arsitektur Tiga Lapisan SDN &amp; Antarmuka API</h3>
+            <!-- SLIDE 16: CARA KERJA SDN: 3 LAPISAN UTAMA -->
+            <section data-topic="Cara Kerja SDN: 3 Lapisan Utama">
+                <h3>Cara Kerja SDN: 3 Lapisan Utama</h3>
                 <div class="layout-text-img">
                     <div class="lcol-text">
                         <div class="card card-compact">
-                            <div class="sec-bar sec-bar-blue"><i class="bi bi-layers-half"></i> 3 Lapisan SDN &amp;
-                                Penghubung API</div>
+                            <div class="sec-bar sec-bar-blue"><i class="bi bi-layers-half"></i> Seperti Tim Kerja:
+                                Aplikasi &rarr; Controller &rarr; Switch</div>
                             <ul>
-                                <li><strong>1. Application Layer (Atas):</strong> Program pengatur kebijakan jaringan,
-                                    misalnya Load Balancer, Firewall, dan pengatur jalur trafik.</li>
-                                <li><strong>2. Control Layer (Tengah):</strong> <em>SDN Controller</em> (contoh: ONOS,
-                                    OpenDaylight) yang menyimpan peta topologi lengkap (<em>Global View</em>).</li>
-                                <li><strong>3. Data Layer (Bawah):</strong> Switch fisik atau virtual yang fokus
-                                    meneruskan paket dengan cepat.</li>
-                                <li><strong>Northbound API (REST API):</strong> Penghubung Aplikasi ke Controller. Admin
-                                    bisa mengubah rute lewat permintaan HTTP <code>POST /flow</code>.</li>
-                                <li><strong>Southbound Protocol (OpenFlow):</strong> Protokol standar yang dipakai
-                                    Controller untuk memasang aturan ke switch di bawahnya.</li>
+                                <li><strong>1. Lapisan Aplikasi (Pembuat Kebijakan):</strong> Program pengatur tujuan
+                                    jaringan, misalnya blokir serangan (Firewall), bagi beban (Load Balancer), atau pilih
+                                    jalur tercepat.</li>
+                                <li><strong>2. Lapisan Kontrol (Otak Pusat):</strong> <em>SDN Controller</em> (contoh:
+                                    ONOS, OpenDaylight) yang melihat seluruh jaringan (<em>Global View</em>) dan mengubah
+                                    keinginan aplikasi menjadi aturan rute.</li>
+                                <li><strong>3. Lapisan Data (Kurir Paket):</strong> Switch fisik atau virtual di bawah
+                                    yang fokus meneruskan paket secepat mungkin sesuai perintah.</li>
+                                <li><strong>Cara Mereka Bicara:</strong> Aplikasi melapor ke Controller lewat
+                                    <strong>Northbound API</strong> (REST API), lalu Controller mengirim aturan ke switch
+                                    lewat <strong>Southbound</strong> (protokol <strong>OpenFlow</strong>).</li>
                             </ul>
                         </div>
                     </div>
                     <div class="rcol-img">
                         <img src="images/week15/sdn_three_layers_api.jpg"
                             alt="Arsitektur Tiga Lapisan SDN: Application, Control Layer Global View, dan Data Layer">
-                        <div class="img-caption">3 Lapisan SDN: Application &harr; Northbound API &harr; Controller
-                            &harr; OpenFlow &harr; Switch</div>
+                        <div class="img-caption">Alur Perintah 3 Lapisan SDN: Aplikasi &harr; Northbound API &harr;
+                            Controller &harr; OpenFlow &harr; Switch</div>
                     </div>
                 </div>
-                <aside class="notes">Bantu mahasiswa mengingat arah API: Northbound mengarah ke atas (Controller ke
-                    Aplikasi via REST API), sedangkan Southbound mengarah ke bawah (Controller ke Switch via OpenFlow).
-                </aside>
+                <aside class="notes">Cara gampang membantu mahasiswa mengingat arah API: Northbound (Utara) mengarah ke
+                    atas menuju aplikasi/admin, sedangkan Southbound (Selatan) mengarah ke bawah menuju switch.</aside>
             </section>
 
-            <!-- SLIDE 17: LOGIKA PEMROSESAN PAKET: MATCH-ACTION OPENFLOW -->
-            <section data-topic="Logika Pemrosesan Paket: Match-Action OpenFlow">
-                <h3>Logika Pemrosesan Paket: Match-Action OpenFlow</h3>
+            <!-- SLIDE 17: ATURAN OPENFLOW: LOGIKA JIKA-MAKA DI SWITCH -->
+            <section data-topic="Aturan OpenFlow: Logika Jika-Maka di Switch">
+                <h3>Aturan OpenFlow: Logika "Jika-Maka" di Switch</h3>
                 <div class="layout-text-img">
                     <div class="lcol-text">
                         <div class="card card-compact">
-                            <div class="sec-bar sec-bar-teal"><i class="bi bi-table"></i> Aturan Match-Action &amp;
-                                Kasus Table-Miss</div>
-                            <p>Pada OpenFlow, switch tidak terbatas mengecek IP tujuan saja, tetapi bisa memeriksa
-                                beberapa kolom header sekaligus:</p>
+                            <div class="sec-bar sec-bar-teal"><i class="bi bi-table"></i> Tabel Match-Action &amp; Saat
+                                Paket Belum Dikenal</div>
+                            <p>Pada OpenFlow, switch bekerja memakai daftar aturan sederhana <strong>"Jika cocok (Match),
+                                    lakukan ini (Action)"</strong>:</p>
                             <ul>
-                                <li><strong>Match (Pencocokan):</strong> Cek alamat MAC (L2), VLAN ID, IP asal/tujuan
-                                    (L3), hingga Port TCP/UDP (L4).</li>
-                                <li><strong>Action (Tindakan):</strong> Kirim ke Port X (<em>Forward</em>), buang paket
-                                    (<em>Drop / Firewall</em>), atau ubah header (<em>Modify / NAT</em>).</li>
-                                <li><strong>Saat Terjadi <em>Table-Miss</em> (Aturan Belum Ada):</strong>
-                                    <br>&bull; Switch mengirim laporan ke Controller lewat <code>OFPT_PACKET_IN</code>.
-                                    <br>&bull; Controller menghitung rute lalu mengirim aturan baru via
-                                    <code>OFPT_FLOW_MOD</code>.
-                                    <br>&bull; Paket berikutnya langsung diteruskan oleh hardware switch.
+                                <li><strong>Match (Syarat "Jika"):</strong> Switch mengecek identitas paket, mulai dari
+                                    alamat MAC, VLAN, IP asal/tujuan, sampai nomor Port aplikasi.</li>
+                                <li><strong>Action (Tindakan "Maka"):</strong> Switch bisa <strong>meneruskan</strong>
+                                    ke port tertentu (<em>Forward</em>), <strong>memblokir</strong> paket (<em>Drop</em>
+                                    seperti Firewall), atau <strong>mengubah alamat</strong> (<em>Modify</em> seperti
+                                    NAT).</li>
+                                <li><strong>Jika Paket Baru Belum Ada Aturannya (<em>Table-Miss</em>):</strong>
+                                    <br>&bull; Switch bertanya ke Controller (<code>OFPT_PACKET_IN</code>): paket ini
+                                    diapakan?
+                                    <br>&bull; Controller mengirim aturan baru ke switch (<code>OFPT_FLOW_MOD</code>).
+                                    <br>&bull; Paket sejenis berikutnya langsung diteruskan switch tanpa bertanya lagi.
                                 </li>
                             </ul>
                         </div>
@@ -1176,12 +1178,13 @@
                     <div class="rcol-img">
                         <img src="images/week15/openflow_match_action_tablemiss.jpg"
                             alt="Logika Match-Action OpenFlow dan Penanganan Table-Miss PACKET_IN ke FLOW_MOD">
-                        <div class="img-caption">Cara Kerja OpenFlow: Cocokkan Header (Match) &rarr; Jalankan Aksi
+                        <div class="img-caption">Cara Kerja OpenFlow: Cek Syarat Paket (Match) &rarr; Jalankan Tindakan
                             (Action)</div>
                     </div>
                 </div>
-                <aside class="notes">Soroti fleksibilitas Match-Action: satu switch OpenFlow bisa berperan sebagai
-                    Switch L2, Router L3, Firewall, atau NAT cukup dengan mengubah isi tabel aturannya.</aside>
+                <aside class="notes">Tekankan ke mahasiswa: karena aturan Jika-Maka ini bisa diubah kapan saja lewat
+                    software dari pusat, satu switch OpenFlow bisa merangkap tugas Switch, Router, Firewall, atau NAT
+                    tanpa membeli alat baru.</aside>
             </section>
 
             <!-- SLIDE 18: SIMULASI INTERAKTIF SDN OPENFLOW -->
@@ -1232,40 +1235,44 @@
                     membebani Controller.</aside>
             </section>
 
-            <!-- SLIDE 19: NETWORK FUNCTIONS VIRTUALIZATION (NFV) -->
-            <section data-topic="Network Functions Virtualization (NFV)">
-                <h3>Network Functions Virtualization (NFV)</h3>
+            <!-- SLIDE 19: APA ITU NFV & TREN VIRTUALISASI JARINGAN? -->
+            <section data-topic="Apa Itu NFV &amp; Tren Virtualisasi Jaringan">
+                <h3>Apa Itu NFV? (Virtualisasi Perangkat Jaringan)</h3>
                 <div class="layout-text-img">
                     <div class="lcol-text">
                         <div class="card card-compact">
-                            <div class="sec-bar sec-bar-purple"><i class="bi bi-cloud-arrow-up-fill"></i> Virtual
-                                Network Functions (VNF) &amp; Service Chaining</div>
-                            <p>Dulu, menambah fungsi Firewall, NAT, dan IDS berarti membeli tiga perangkat rak fisik
-                                terpisah yang mahal dan sulit diperbarui.</p>
+                            <div class="sec-bar sec-bar-purple"><i class="bi bi-cloud-arrow-up-fill"></i> Dari Banyak
+                                Kotak Fisik Jadi Aplikasi Virtual (VNF)</div>
                             <ul>
-                                <li><strong>Konsep NFV:</strong> Mengubah perangkat jaringan fisik menjadi software
-                                    virtual (<strong>VNF</strong>) yang berjalan di server standar x86 memakai VM atau
-                                    container Docker/Kubernetes.</li>
-                                <li><strong>Service Function Chaining (SFC):</strong> Aliran paket otomatis melewati
-                                    urutan fungsi virtual sesuai profil trafik:
+                                <li><strong>Masalah Cara Lama:</strong> Dulu, jika kantor butuh Firewall, NAT, dan IDS,
+                                    admin harus membeli 3 perangkat fisik terpisah yang mahal, memakan rak server, dan
+                                    sulit diperbarui.</li>
+                                <li><strong>Ide Sederhana NFV:</strong> Ubah kotak perangkat itu menjadi
+                                    <strong>aplikasi virtual (VNF)</strong> di satu server biasa memakai VM atau
+                                    container (Docker/Kubernetes), mirip satu <em>smartphone</em> yang menggantikan
+                                    kamera, kalkulator, dan GPS.</li>
+                                <li><strong>Alur Berantai (SFC):</strong> Paket otomatis diarahkan melewati aplikasi
+                                    virtual secara berurutan tanpa menarik kabel baru:
                                     <br><code>Internet &rarr; vFirewall &rarr; vNAT &rarr; vDPI &rarr; Web Server</code>
                                 </li>
-                                <li><strong>Hubungan SDN &amp; NFV:</strong> <strong>SDN</strong> mengatur jalur lalu
-                                    lintas paket, sedangkan <strong>NFV</strong> menyediakan layanan pemrosesan isi
-                                    paketnya.</li>
+                                <li><strong>Tren NFV &amp; Bedanya dengan SDN:</strong> Kini dipakai luas di jaringan
+                                    <strong>5G</strong> dan <strong>Cloud</strong> agar layanan baru bisa aktif dalam
+                                    hitungan menit. Singkatnya: <strong>SDN</strong> mengatur jalannya paket, sedangkan
+                                    <strong>NFV</strong> menyediakan pos pemeriksaan virtualnya.</li>
                             </ul>
                         </div>
                     </div>
                     <div class="rcol-img">
                         <img src="images/week15/nfv_hardware_vs_service_chain.jpg"
                             alt="Evolusi NFV: Appliance Hardware Khusus vs Virtual Service Chaining">
-                        <div class="img-caption">Evolusi NFV: Dari Perangkat Hardware Terpisah Menuju Fungsi Virtual di
-                            Server Cloud</div>
+                        <div class="img-caption">Evolusi NFV: Dari Banyak Alat Fisik Terpisah Menjadi Aplikasi Virtual
+                            (VNF) di Satu Server</div>
                     </div>
                 </div>
-                <aside class="notes">Tegaskan perbedaan keduanya agar mahasiswa tidak tertukar: SDN mengatur rute lalu
-                    lintas, sementara NFV mengubah kotak fisik Firewall, NAT, atau IDS menjadi aplikasi virtual di
-                    server.</aside>
+                <aside class="notes">Analogi paling gampang di kelas: NFV itu seperti smartphone yang menggantikan
+                    banyak alat terpisah (kamera, radio, kalkulator) jadi aplikasi. Bedakan tegas dengan SDN: SDN
+                    mengatur rute lalu lintasnya, sedangkan NFV mengubah kotak fisik Firewall, NAT, dan IDS menjadi
+                    software virtual di server.</aside>
             </section>
 
             <!-- SLIDE 20: PEMISAH BAB 4 -->
@@ -2066,7 +2073,16 @@
                 'Zigbee': ['Standar IEEE 802.15.4 Mesh', 'Protokol nirkabel jarak pendek hemat daya yang membentuk jaringan mesh antar perangkat rumah pintar seperti lampu dan sensor.'],
                 'Kafka': ['Apache Kafka', 'Platform pengaliran data (event streaming) berkecepatan tinggi yang menampung dan menyalurkan jutaan pesan sensor IoT secara real-time.'],
                 'ESP32': ['Espressif 32-bit MCU', 'Mikrokontroler populer berbiaya terjangkau yang sudah dilengkapi Wi-Fi dan Bluetooth bawaan, banyak dipakai untuk proyek IoT.'],
-                'STM32': ['STMicroelectronics 32-bit MCU', 'Keluarga mikrokontroler 32-bit berbasis ARM Cortex-M yang tangguh dan hemat daya untuk sistem tertanam dan industri.']
+                'STM32': ['STMicroelectronics 32-bit MCU', 'Keluarga mikrokontroler 32-bit berbasis ARM Cortex-M yang tangguh dan hemat daya untuk sistem tertanam dan industri.'],
+                'SD-WAN': ['Software-Defined Wide Area Network', 'Penerapan SDN untuk menghubungkan banyak kantor cabang lewat berbagai jalur internet dan mengaturnya otomatis dari satu dasbor pusat.'],
+                'OpenFlow': ['Protokol Southbound SDN', 'Bahasa perintah standar yang dipakai SDN Controller untuk memasang aturan penerusan paket (Match-Action) ke dalam switch.'],
+                'Internet': ['Interconnected Network', 'Jaringan komputer global yang saling terhubung di seluruh dunia memakai protokol standar TCP/IP.'],
+                'vFirewall': ['Virtual Firewall', 'Firewall berbasis perangkat lunak (VNF) yang menyaring lalu lintas masuk dan keluar di server virtual tanpa butuh alat fisik khusus.'],
+                'vNAT': ['Virtual Network Address Translation', 'Fungsi penerjemahan alamat IP privat ke publik yang dijalankan sebagai aplikasi virtual di dalam server NFV.'],
+                'vDPI': ['Virtual Deep Packet Inspection', 'Layanan pemeriksaan isi paket secara mendalam berbentuk software virtual untuk mengenali jenis trafik atau ancaman tersembunyi.'],
+                'Web Server': ['Server Layanan Web', 'Komputer atau perangkat lunak yang menyimpan halaman situs dan melayani permintaan HTTP/HTTPS dari browser pengguna.'],
+                'Lateral Movement': ['Pergerakan Menyamping (Keamanan Siber)', 'Teknik peretas berpindah diam-diam dari satu komputer ke komputer lain di dalam jaringan lokal setelah berhasil membobol satu titik masuk.'],
+                'Mirai': ['Botnet IoT Mirai (2016)', 'Malware terkenal yang membajak ratusan ribu kamera CCTV dan router ber-password bawaan untuk melancarkan serangan DDoS massal.']
             };
 
             let initialized = false;
